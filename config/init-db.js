@@ -2,10 +2,12 @@ const Database = require('better-sqlite3');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const db = new Database(path.join(__dirname, '../hoctapdocs.db'));
+const db = new Database(path.join(__dirname, '../astudy.db'));
 db.pragma('foreign_keys = ON');
 
+// Khởi tạo database
 db.exec(`
+
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL UNIQUE,
@@ -57,14 +59,14 @@ if (!adminExists) {
   );
 
   const docs = [
-    ['Giáo trình Toán Cao Cấp A1', 'Tài liệu học tập môn Toán Cao Cấp A1 dành cho sinh viên năm nhất.', 'Toán học', 'sample.pdf', 1, 120],
-    ['Bài giảng Lập trình C cơ bản đến nâng cao', 'Slide bài giảng lập trình C từ cơ bản đến nâng cao, kèm bài tập.', 'Lập trình', 'sample.pdf', 1, 95],
-    ['Giáo trình Vật Lý Đại Cương', 'Tài liệu Vật lý đại cương cho sinh viên kỹ thuật học kỳ 1.', 'Vật lý', 'sample.pdf', 1, 78],
-    ['Cơ sở Dữ liệu - Bài tập có lời giải', 'Bộ bài tập CSDL đầy đủ với đáp án và giải thích chi tiết từng bước.', 'Lập trình', 'sample.pdf', 1, 210],
-    ['Kinh tế Vi Mô - Lý thuyết và bài tập', 'Tổng hợp lý thuyết kinh tế vi mô và bài tập ôn thi.', 'Kinh tế', 'sample.pdf', 1, 55],
-    ['Hóa học Đại cương - Học kỳ 1', 'Giáo trình hóa học đại cương đầy đủ cho học kỳ 1.', 'Hóa học', 'sample.pdf', 1, 42],
-    ['Giải tích 1 - Tổng hợp lý thuyết', 'Toàn bộ lý thuyết giải tích 1 kèm ví dụ minh họa.', 'Toán học', 'sample.pdf', 1, 88],
-    ['Lập trình Python cho người mới bắt đầu', 'Học Python từ zero, phù hợp cho sinh viên không có nền tảng lập trình.', 'Lập trình', 'sample.pdf', 1, 145],
+    ['Tài liệu Giải tích 1', 'Tổng hợp tài liệu Giải tích 1 đầy đủ: giáo trình, bài giảng, đề thi,...', 'Toán cao cấp', 'sample1.pdf', 1, 120],
+    ['Trọn bộ bài giảng Lập trình C', 'Slide bài giảng lập trình C cơ bản đến nâng cao', 'Lập trình', 'sample2.pptx', 1, 95],
+    ['Ebook Vật Lý đại cương 1', 'Tài liệu Vật lý đại cương cho sinh viên', 'Lý đại cương', 'sample3.pdf', 1, 78],
+    ['Tài liệu môn Cơ sở dữ liệu HUST', 'Tổng hợp các file tài liệu môn cơ sở dữ liệu', 'Lập trình', 'sample4.pdf', 1, 210],
+    ['Giáo trình triết học Mác - Lênin', 'Tổng hợp lý thuyết triết học', 'Triết học', 'sample5.pdf', 1, 55],
+    ['Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành)', 'Dưới đây là tổng hợp các file tài liệu Hóa đại cương mà mình sưu tầm được', 'Hóa đại cương', 'sample6.pdf', 1, 42],
+    ['Xác suất thống kê - Tổng hợp lý thuyết', 'Toàn bộ lý thuyết xác suất kèm ví dụ minh họa.', 'Toán cao cấp', 'sample7.pdf', 1, 88],
+    ['Lập trình Python cho người mới bắt đầu', 'Học Python từ zero, phù hợp cho sinh viên không có nền tảng lập trình.', 'Lập trình', 'sample8.pdf', 1, 145],
   ];
   const insertDoc = db.prepare('INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count) VALUES (?, ?, ?, ?, ?, ?)');
   docs.forEach(d => insertDoc.run(...d));

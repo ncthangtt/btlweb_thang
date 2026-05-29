@@ -27,4 +27,5 @@ router.get('/:id', async (req, res) => {
   res.render('document', { doc, comments, related });
 });
 
+// Xuất route ra ngoài
 module.exports = router;

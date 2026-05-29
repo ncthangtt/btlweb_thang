@@ -4,6 +4,7 @@ const pool = require('../config/db');
 
 router.get('/', (req, res) => res.render('about', { success: null, error: null }));
 
+// Điền form gửi ý kiến
 router.post('/contact', async (req, res) => {
   const { name, email, message } = req.body;
   if (!name || !email || !message) {
@@ -13,4 +14,5 @@ router.post('/contact', async (req, res) => {
   res.render('about', { success: 'Cảm ơn bạn đã gửi ý kiến! Chúng tôi sẽ phản hồi sớm nhất.', error: null });
 });
 
+// Xuất route ra ngoài
 module.exports = router;

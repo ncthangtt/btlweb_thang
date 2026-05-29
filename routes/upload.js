@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
+const multer = require('multer'); // Thư viện dùng cho việc upload file
 const path = require('path');
 const pool = require('../config/db');
 const { isAuthenticated } = require('../middleware/auth');
 
+// Lưu trữ/Hứng file vừa được upload
 const storage = multer.diskStorage({
   destination: 'public/uploads/',
   filename: (req, file, cb) => {
@@ -13,6 +14,7 @@ const storage = multer.diskStorage({
   }
 });
 
+// Điều kiện file được upload
 const upload = multer({
   storage,
   fileFilter: (req, file, cb) => {
@@ -24,8 +26,10 @@ const upload = multer({
   limits: { fileSize: 20 * 1024 * 1024 }
 });
 
+// Vào upload lần đầu tiên
 router.get('/', isAuthenticated, (req, res) => res.render('upload', { error: null, success: null }));
 
+// Sau khi upload xong thì lưu trữ vào database và thông báo
 router.post('/', isAuthenticated, (req, res) => {
   upload.single('file')(req, res, async (err) => {
     if (err) return res.render('upload', { error: err.message, success: null });
@@ -40,4 +44,5 @@ router.post('/', isAuthenticated, (req, res) => {
   });
 });
 
+// Xuất route ra ngoài
 module.exports = router;

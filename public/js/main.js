@@ -36,6 +36,19 @@ document.querySelectorAll('.main-nav a').forEach(link => {
   }
 });
 
+// ===== ACTIVE USER INFO LINK =====
+const adminLink = document.querySelector('.admin-nav-link');
+if (adminLink) {
+    const adminHref = adminLink.getAttribute('href');
+    if (currentPath === adminHref || (adminHref !== '/' && currentPath.startsWith(adminHref))) {
+        const parentLi = adminLink.closest('li'); 
+        
+        if (parentLi) {
+            parentLi.style.background = 'rgba(255, 255, 255, 0.2)';
+        }
+    }
+}
+
 // ===== FILE UPLOAD DRAG OVER =====
 const fileArea = document.getElementById('fileArea');
 if (fileArea) {

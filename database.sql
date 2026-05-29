@@ -1,15 +1,13 @@
-CREATE DATABASE IF NOT EXISTS hoctapdocs CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE hoctapdocs;
-
+CREATE DATABASE IF NOT EXISTS astudy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE astudy;
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
   email VARCHAR(100) NOT NULL UNIQUE,
-  role ENUM('admin','user') DEFAULT 'user',
+  role ENUM('admin', 'user') DEFAULT 'user',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
 CREATE TABLE documents (
   id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(255) NOT NULL,
@@ -20,20 +18,21 @@ CREATE TABLE documents (
   view_count INT DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE SET NULL
+  FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE
+  SET NULL
 );
-
 CREATE TABLE comments (
   id INT AUTO_INCREMENT PRIMARY KEY,
   document_id INT NOT NULL,
   name VARCHAR(100) NOT NULL,
   email VARCHAR(100) NOT NULL,
   content TEXT NOT NULL,
-  rating TINYINT CHECK (rating BETWEEN 1 AND 5),
+  rating TINYINT CHECK (
+    rating BETWEEN 1 AND 5
+  ),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE
 );
-
 CREATE TABLE contacts (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
@@ -41,16 +40,68 @@ CREATE TABLE contacts (
   message TEXT NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
 -- Tài khoản admin mặc định (password: admin123)
-INSERT INTO users (username, password, email, role) VALUES
-('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin@hoctap.vn', 'admin');
-
+INSERT INTO users (username, password, email, role)
+VALUES (
+    'admin',
+    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    'admin@hoctap.vn',
+    'admin'
+  );
 -- Dữ liệu mẫu
-INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count) VALUES
-('Giáo trình Toán Cao Cấp A1', 'Tài liệu học tập môn Toán Cao Cấp A1 dành cho sinh viên năm nhất', 'Toán học', 'sample1.pdf', 1, 120),
-('Bài giảng Lập trình C', 'Slide bài giảng lập trình C cơ bản đến nâng cao', 'Lập trình', 'sample2.pdf', 1, 95),
-('Giáo trình Vật Lý Đại Cương', 'Tài liệu Vật lý đại cương cho sinh viên kỹ thuật', 'Vật lý', 'sample3.pdf', 1, 78),
-('Cơ sở Dữ liệu - Bài tập có lời giải', 'Bộ bài tập CSDL với đáp án chi tiết', 'Lập trình', 'sample4.pdf', 1, 210),
-('Kinh tế Vi Mô - Lý thuyết và bài tập', 'Tổng hợp lý thuyết và bài tập kinh tế vi mô', 'Kinh tế', 'sample5.pdf', 1, 55),
-('Hóa học Đại cương', 'Giáo trình hóa học đại cương học kỳ 1', 'Hóa học', 'sample6.pdf', 1, 42);
+INSERT INTO documents (
+    title,
+    description,
+    subject,
+    file_path,
+    uploaded_by,
+    view_count
+  )
+VALUES (
+    'Tài liệu Giải tích 1',
+    'Tổng hợp tài liệu Giải tích 1 đầy đủ: giáo trình, bài giảng, đề thi,...',
+    'Toán cao cấp',
+    'sample1.pdf',
+    1,
+    120
+  ),
+  (
+    'Trọn bộ bài giảng Lập trình C',
+    'Slide bài giảng lập trình C cơ bản đến nâng cao',
+    'Lập trình',
+    'sample2.pptx',
+    1,
+    95
+  ),
+  (
+    'Ebook Vật Lý đại cương 1',
+    'Tài liệu Vật lý đại cương cho sinh viên',
+    'Lý đại cương',
+    'sample3.pdf',
+    1,
+    78
+  ),
+  (
+    'Tài liệu môn Cơ sở dữ liệu HUST',
+    'Tổng hợp các file tài liệu môn cơ sở dữ liệu',
+    'Lập trình',
+    'sample4.pdf',
+    1,
+    210
+  ),
+  (
+    'Giáo trình triết học Mác - Lênin',
+    'Tổng hợp lý thuyết triết học',
+    'Triết học',
+    'sample5.pptx',
+    1,
+    55
+  ),
+  (
+    'Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành)',
+    'Dưới đây là tổng hợp các file tài liệu Hóa đại cương mà mình sưu tầm được',
+    'Hóa đại cương',
+    'sample6.pdf',
+    1,
+    42
+  );

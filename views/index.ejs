@@ -17,7 +17,7 @@
     <div class="doc-grid">
       <% featured.forEach(doc => { %>
       <a href="/documents/<%= doc.id %>" class="doc-card">
-        <div class="doc-icon"><%= doc.subject==='Lập trình'?'💻':doc.subject==='Toán học'?'📐':doc.subject==='Vật lý'?'⚛️':doc.subject==='Hóa học'?'🧪':doc.subject==='Kinh tế'?'📊':'📄' %></div>
+        <i class="fa-solid <%= doc.subject==='Lập trình'?'fa-database':doc.subject==='Toán cao cấp'?'fa-calculator':doc.subject==='Lý đại cương'?'fa-atom':doc.subject==='Hóa đại cương'?'fa-flask-vial':doc.subject==='Triết học'?'fa-book':'fa-file-lines' %>"></i>
         <div class="doc-info">
           <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
           <h3 class="doc-title"><%= doc.title %></h3>
@@ -38,7 +38,7 @@
     <div class="doc-grid">
       <% recent.forEach(doc => { %>
       <a href="/documents/<%= doc.id %>" class="doc-card">
-        <div class="doc-icon"><%= doc.subject==='Lập trình'?'💻':doc.subject==='Toán học'?'📐':doc.subject==='Vật lý'?'⚛️':doc.subject==='Hóa học'?'🧪':doc.subject==='Kinh tế'?'📊':'📄' %></div>
+        <i class="fa-solid <%= doc.subject==='Lập trình'?'fa-database':doc.subject==='Toán cao cấp'?'fa-calculator':doc.subject==='Lý đại cương'?'fa-atom':doc.subject==='Hóa đại cương'?'fa-flask-vial':doc.subject==='Triết học'?'fa-book':'fa-file-lines' %>"></i>
         <div class="doc-info">
           <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
           <h3 class="doc-title"><%= doc.title %></h3>
@@ -58,7 +58,7 @@
 
 <section class="section features">
   <div class="container">
-    <h2 class="section-title">Tại sao chọn HọcTập Docs?</h2>
+    <h2 class="section-title">Tại sao chọn A+ Study?</h2>
     <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon">📖</div>

@@ -24,6 +24,7 @@ app.use((req, res, next) => {
   next();
 });
 
+// Routes
 app.use('/', require('./routes/index'));
 app.use('/documents', require('./routes/documents'));
 app.use('/auth', require('./routes/auth'));
@@ -31,5 +32,6 @@ app.use('/upload', require('./routes/upload'));
 app.use('/about', require('./routes/about'));
 app.use('/api', require('./routes/api'));
 app.use('/admin', require('./routes/admin'));
+app.use('/user-info', require('./routes/user-info'));
 
-app.listen(3000, () => console.log('Server chạy tại http://localhost:3000'));
+app.listen(8080, () => console.log('Server chạy tại http://localhost:8080'));

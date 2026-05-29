@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>HọcTập Docs</title>
+  <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>A+ Study</title>
+  <link rel="icon" type="image/png" sizes="3000x3000" href="/image/logoweb.svg">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="logo">
-      <span class="logo-icon">📚</span>
-      <span class="logo-text">HọcTập<strong>Docs</strong></span>
+      <img src="/image/logoweb.svg" alt="img">
     </a>
 
     <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -22,14 +26,14 @@
       <ul>
         <li><a href="/">Trang chủ</a></li>
         <li class="has-sub">
-          <a href="/documents">Tài liệu ▾</a>
+          <a href="/documents">Tài liệu <span class="arrow">▾</span></a>
           <ul class="submenu">
-            <li><a href="/documents?subject=Toán học">Toán học</a></li>
+            <li><a href="/documents?subject=Toán cao cấp">Toán cao cấp</a></li>
             <li><a href="/documents?subject=Lập trình">Lập trình</a></li>
-            <li><a href="/documents?subject=Vật lý">Vật lý</a></li>
-            <li><a href="/documents?subject=Hóa học">Hóa học</a></li>
-            <li><a href="/documents?subject=Kinh tế">Kinh tế</a></li>
-            <li><a href="/documents">Tất cả môn</a></li>
+            <li><a href="/documents?subject=Lý đại cương">Lý đại cương</a></li>
+            <li><a href="/documents?subject=Hóa đại cương">Hóa đại cương</a></li>
+            <li><a href="/documents?subject=Triết học">Triết học</a></li>
+            <li><a href="/documents">Tất cả các môn</a></li>
           </ul>
         </li>
         <% if (user) { %>
@@ -41,11 +45,19 @@
 
     <div class="user-area">
       <% if (user) { %>
-        <span class="user-name">👤 <%= user.username %></span>
         <% if (user.role === 'admin') { %>
           <a href="/admin" class="btn-admin">Quản trị</a>
-        <% } %>
-        <a href="/auth/logout" class="btn-logout">Đăng xuất</a>
+          <% } %>
+          <li class="has-sub user-info">
+            <a href="/user-info" class="admin-nav-link">
+              <img src="/image/user.jpg" alt="img">
+              <span class="username"><%= user.username %></span>
+            </a>
+            <ul class="submenu logout">
+              <li><a href="/user-info">Trang cá nhân</a></li>
+              <li class="signout"><a href="/auth/logout">Đăng xuất</a></li>
+            </ul>
+          </li>
       <% } else { %>
         <a href="/auth/login" class="btn-login">Đăng nhập</a>
         <a href="/auth/register" class="btn-register">Đăng ký</a>

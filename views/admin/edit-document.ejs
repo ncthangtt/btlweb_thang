@@ -18,7 +18,7 @@
         <div class="form-group">
           <label>Môn học *</label>
           <select name="subject" required>
-            <% ['Toán học','Lập trình','Vật lý','Hóa học','Kinh tế','Ngữ văn','Tiếng Anh','Khác'].forEach(s => { %>
+            <% ['Toán cao cấp','Lập trình','Lý đại cương','Hóa đại cương','Triết học','Ngữ văn','Tiếng Anh','Khác'].forEach(s => { %>
               <option value="<%= s %>" <%= doc.subject === s ? 'selected' : '' %>><%= s %></option>
             <% }) %>
           </select>

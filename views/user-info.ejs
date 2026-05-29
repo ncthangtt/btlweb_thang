@@ -1,0 +1,98 @@
+<%- include('partials/header', { title: 'Thông tin người dùng' }) %>
+<div class="background">
+    <div class="profile-container">
+        <div class="profile-header"></div>
+
+        <div class="profile-meta-wrapper">
+            <div class="user-main-info">
+                <div class="avatar-box">
+                    <img src="/image/user.jpg" alt="User Avatar">
+                </div>
+                <div class="user-title">
+                    <h2>
+                        <%= user.username %>
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Đã xác thực</span>
+                    </h2>
+                    <div class="created-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>Ngày tham gia: <%= new Date(user.created_at).toLocaleDateString('vi-VN') %></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-body">
+            
+            <div class="info-card">
+                <div class="card-title-wrapper">
+                    <h3>Thông tin tài khoản</h3>
+                </div>
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-regular fa-user"></i></div>
+                        <div class="info-details">
+                            <span class="info-label">Tên đăng nhập</span>
+                            <span class="info-value"><%= user.username %></span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+                        <div class="info-details">
+                            <span class="info-label">Địa chỉ Email</span>
+                            <span class="info-value"><%= user.email %></span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-map-pin"></i></div>
+                        <div class="info-details">
+                            <span class="info-label">Vị trí / Quốc gia</span>
+                            <span class="info-value">Đại Học Bách Khoa, Hà Nội</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-id-card"></i></div>
+                        <div class="info-details">
+                            <span class="info-label">Người tham gia thứ</span>
+                            <span class="info-value"><%= user.id %></span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-user-tag"></i></div>
+                        <div class="info-details">
+                            <span class="info-label">Vai trò</span>
+                            <span class="info-value"><%= user.role %></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="security-banner">
+                    <div class="security-left">
+                        <div class="security-icon-box">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="security-text">
+                            <h4>Bảo mật 2 lớp (2FA)</h4>
+                            <p>Thêm một lớp bảo mật để giữ an toàn tối đa cho tài khoản học tập của bạn.</p>
+                        </div>
+                    </div>
+                    <button class="btn-manage">Kích hoạt</button>
+                </div>
+
+                <div class="action-card">
+                    <a href="/auth/logout">
+                        <button class="btn-logout">Đăng xuất khỏi tài khoản</button>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>

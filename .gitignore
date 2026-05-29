@@ -1,5 +1,8 @@
 node_modules/
-public/uploads/*
 !public/uploads/.gitkeep
 .env
 *.log
+CLAUDE.md
+.claude
+*.png
+uploads/*

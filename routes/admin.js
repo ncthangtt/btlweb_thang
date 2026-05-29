@@ -5,6 +5,7 @@ const { isAdmin } = require('../middleware/auth');
 
 router.use(isAdmin);
 
+// Chức năng quản trị
 router.get('/', async (req, res) => {
   const [[{ totalViews }]] = await pool.execute('SELECT COALESCE(SUM(view_count), 0) as totalViews FROM documents');
   const [[{ totalDocs }]] = await pool.execute('SELECT COUNT(*) as totalDocs FROM documents');
@@ -14,6 +15,7 @@ router.get('/', async (req, res) => {
   res.render('admin/index', { totalViews, totalDocs, totalUsers, totalComments, recentDocs });
 });
 
+// Quản lý tài liệu
 router.get('/documents', async (req, res) => {
   const [docs] = await pool.execute(
     'SELECT d.*, u.username FROM documents d LEFT JOIN users u ON d.uploaded_by = u.id ORDER BY d.created_at DESC'
@@ -21,23 +23,27 @@ router.get('/documents', async (req, res) => {
   res.render('admin/documents', { docs });
 });
 
+// Xem cụ thể từng tài liệu
 router.get('/documents/edit/:id', async (req, res) => {
   const [rows] = await pool.execute('SELECT * FROM documents WHERE id = ?', [req.params.id]);
   if (!rows.length) return res.redirect('/admin/documents');
   res.render('admin/edit-document', { doc: rows[0], error: null, success: null });
 });
 
+// Chức năng sửa tài liệu
 router.post('/documents/edit/:id', async (req, res) => {
   const { title, description, subject } = req.body;
   await pool.execute('UPDATE documents SET title=?, description=?, subject=? WHERE id=?', [title, description, subject, req.params.id]);
   res.redirect('/admin/documents');
 });
 
+// Xóa tài liệu
 router.post('/documents/delete/:id', async (req, res) => {
   await pool.execute('DELETE FROM documents WHERE id = ?', [req.params.id]);
   res.redirect('/admin/documents');
 });
 
+// Xem tất cả bình luận
 router.get('/comments', async (req, res) => {
   const [comments] = await pool.execute(
     'SELECT c.*, d.title as doc_title FROM comments c JOIN documents d ON c.document_id = d.id ORDER BY c.created_at DESC'
@@ -45,9 +51,11 @@ router.get('/comments', async (req, res) => {
   res.render('admin/comments', { comments });
 });
 
+// Xóa bình luận
 router.post('/comments/delete/:id', async (req, res) => {
   await pool.execute('DELETE FROM comments WHERE id = ?', [req.params.id]);
   res.redirect('/admin/comments');
 });
 
+// Xuất route ra ngoài
 module.exports = router;

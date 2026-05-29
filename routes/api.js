@@ -31,4 +31,5 @@ router.post('/comments', async (req, res) => {
   }
 });
 
+// Xuất route ra ngoài
 module.exports = router;
