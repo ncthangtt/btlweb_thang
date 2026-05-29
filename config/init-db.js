@@ -1,12 +1,15 @@
-const Database = require('better-sqlite3');
-const path = require('path');
-const bcrypt = require('bcryptjs');
+const Database = require("better-sqlite3");
+const path = require("path");
+const bcrypt = require("bcryptjs");
 
-const db = new Database(path.join(__dirname, '../astudy.db'));
-db.pragma('foreign_keys = ON');
+const db = new Database(path.join(__dirname, "../astudy.db"));
+db.pragma("foreign_keys = ON");
 
 // Khởi tạo database
 db.exec(`
+  DROP TABLE IF EXISTS users;
+  DROP TABLE IF EXISTS comments;
+  DROP TABLE IF EXISTS documents;
 
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -51,32 +54,101 @@ db.exec(`
 `);
 
 // Chỉ seed dữ liệu nếu chưa có
-const adminExists = db.prepare("SELECT id FROM users WHERE username = 'admin'").get();
+const adminExists = db
+  .prepare("SELECT id FROM users WHERE username = 'admin'")
+  .get();
 if (!adminExists) {
-  const hash = bcrypt.hashSync('admin123', 10);
-  db.prepare("INSERT INTO users (username, password, email, role) VALUES (?, ?, ?, ?)").run(
-    'admin', hash, 'admin@hoctap.vn', 'admin'
-  );
+  const hash = bcrypt.hashSync("admin123", 10);
+  db.prepare(
+    "INSERT INTO users (username, password, email, role) VALUES (?, ?, ?, ?)",
+  ).run("admin", hash, "admin@hoctap.vn", "admin");
 
   const docs = [
-    ['Tài liệu Giải tích 1', 'Tổng hợp tài liệu Giải tích 1 đầy đủ: giáo trình, bài giảng, đề thi,...', 'Toán cao cấp', 'sample1.pdf', 1, 120],
-    ['Trọn bộ bài giảng Lập trình C', 'Slide bài giảng lập trình C cơ bản đến nâng cao', 'Lập trình', 'sample2.pptx', 1, 95],
-    ['Ebook Vật Lý đại cương 1', 'Tài liệu Vật lý đại cương cho sinh viên', 'Lý đại cương', 'sample3.pdf', 1, 78],
-    ['Tài liệu môn Cơ sở dữ liệu HUST', 'Tổng hợp các file tài liệu môn cơ sở dữ liệu', 'Lập trình', 'sample4.pdf', 1, 210],
-    ['Giáo trình triết học Mác - Lênin', 'Tổng hợp lý thuyết triết học', 'Triết học', 'sample5.pdf', 1, 55],
-    ['Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành)', 'Dưới đây là tổng hợp các file tài liệu Hóa đại cương mà mình sưu tầm được', 'Hóa đại cương', 'sample6.pdf', 1, 42],
-    ['Xác suất thống kê - Tổng hợp lý thuyết', 'Toàn bộ lý thuyết xác suất kèm ví dụ minh họa.', 'Toán cao cấp', 'sample7.pdf', 1, 88],
-    ['Lập trình Python cho người mới bắt đầu', 'Học Python từ zero, phù hợp cho sinh viên không có nền tảng lập trình.', 'Lập trình', 'sample8.pdf', 1, 145],
+    [
+      "Tài liệu Giải tích 1",
+      "Tổng hợp tài liệu Giải tích 1 đầy đủ: giáo trình, bài giảng, đề thi,...",
+      "Toán cao cấp",
+      "sample1.pdf",
+      1,
+      120,
+    ],
+    [
+      "Trọn bộ bài giảng Lập trình C",
+      "Slide bài giảng lập trình C cơ bản đến nâng cao",
+      "Lập trình",
+      "sample2.pptx",
+      1,
+      95,
+    ],
+    [
+      "Ebook Vật Lý đại cương 1",
+      "Tài liệu Vật lý đại cương cho sinh viên",
+      "Lý đại cương",
+      "sample3.pdf",
+      1,
+      78,
+    ],
+    [
+      "Tài liệu môn Cơ sở dữ liệu HUST",
+      "Tổng hợp các file tài liệu môn cơ sở dữ liệu",
+      "Lập trình",
+      "sample4.pdf",
+      1,
+      210,
+    ],
+    [
+      "Giáo trình triết học Mác - Lênin",
+      "Tổng hợp lý thuyết triết học",
+      "Triết học",
+      "sample5.pdf",
+      1,
+      55,
+    ],
+    [
+      "Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành)",
+      "Dưới đây là tổng hợp các file tài liệu Hóa đại cương mà mình sưu tầm được",
+      "Hóa đại cương",
+      "sample6.pdf",
+      1,
+      42,
+    ],
+    [
+      "Xác suất thống kê - Tổng hợp lý thuyết",
+      "Toàn bộ lý thuyết xác suất kèm ví dụ minh họa.",
+      "Toán cao cấp",
+      "sample7.pdf",
+      1,
+      88,
+    ],
+    [
+      "Lập trình Python cho người mới bắt đầu",
+      "Học Python từ zero, phù hợp cho sinh viên không có nền tảng lập trình.",
+      "Lập trình",
+      "sample8.pdf",
+      1,
+      145,
+    ],
   ];
-  const insertDoc = db.prepare('INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count) VALUES (?, ?, ?, ?, ?, ?)');
-  docs.forEach(d => insertDoc.run(...d));
+  const insertDoc = db.prepare(
+    "INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count) VALUES (?, ?, ?, ?, ?, ?)",
+  );
+  docs.forEach((d) => insertDoc.run(...d));
 
   // Thêm vài bình luận mẫu
-  db.prepare("INSERT INTO comments (document_id, name, email, content, rating) VALUES (1, 'Nguyễn Văn A', 'a@gmail.com', 'Tài liệu rất hay và dễ hiểu, cảm ơn bạn!', 5)").run();
-  db.prepare("INSERT INTO comments (document_id, name, email, content, rating) VALUES (1, 'Trần Thị B', 'b@gmail.com', 'Nội dung đầy đủ, phù hợp cho ôn thi.', 4)").run();
-  db.prepare("INSERT INTO comments (document_id, name, email, content, rating) VALUES (4, 'Lê Văn C', 'c@gmail.com', 'Bài tập có giải chi tiết rất hữu ích!', 5)").run();
+  db.prepare(
+    "INSERT INTO comments (document_id, name, email, content, rating) VALUES (1, 'Nguyễn Công Thắng', 'nct@gmail.com', 'Tài liệu rất hay và dễ hiểu, cảm ơn bạn!', 5)",
+  ).run();
+  db.prepare(
+    "INSERT INTO comments (document_id, name, email, content, rating) VALUES (3, 'Vương Thị Quỳnh Giang', 'vtqg@gmail.com', 'Nội dung đầy đủ, phù hợp cho ôn thi.', 4)",
+  ).run();
+  db.prepare(
+    "INSERT INTO comments (document_id, name, email, content, rating) VALUES (4, 'Hoàng Mạc Gia Phú', 'hmgp@gmail.com', 'Bài tập có giải chi tiết rất hữu ích!', 5)",
+  ).run();
+  db.prepare(
+    "INSERT INTO comments (document_id, name, email, content, rating) VALUES (8, 'Nguyễn Việt Tùng', 'nvt@gmail.com', 'Tài liệu vô cùng bổ ích', 5)",
+  ).run();
 
-  console.log('✅ Database đã được khởi tạo với dữ liệu mẫu');
+  console.log("✅ Database đã được khởi tạo với dữ liệu mẫu");
 }
 
 module.exports = db;
