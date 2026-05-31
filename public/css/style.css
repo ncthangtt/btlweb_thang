@@ -1748,7 +1748,11 @@ footer .desc {
   color: #ffffff;
   border-color: #dc3545;
 }
-
+.profile,
+.log-out,
+.log-in {
+  display: none;
+}
 /* --- 7. RESPONSIVE  --- */
 @media screen and (max-width: 1200px) {
   .profile-container {
@@ -1856,7 +1860,17 @@ footer .desc {
   .hamburger {
     display: flex;
   }
-
+  .social-media {
+    flex-direction: column;
+  }
+  .right-column {
+    display: none;
+  }
+  .profile,
+  .log-out,
+  .log-in {
+    display: block;
+  }
   .main-nav {
     display: none;
     position: absolute;
@@ -1898,7 +1912,12 @@ footer .desc {
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
   }
-
+  footer .desc {
+    font-size: 1rem;
+    padding-left: 3rem;
+    text-align: center;
+    position: relative;
+  }
   .user-area {
     display: none;
   }
