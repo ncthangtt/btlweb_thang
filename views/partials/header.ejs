@@ -45,7 +45,7 @@
           <li><a href="/upload">Đăng tải</a></li>
           <li class="log-out"><a href="/auth/logout" >Đăng xuất</a></li>
         <% } %>
-        <% if (user.role == 'admin') { %>
+        <% if (user.role === 'admin') { %>
           <li class="profile"><a href="/admin" >Quản trị</a></li>
         <% } %>
       </ul>
