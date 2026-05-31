@@ -28,6 +28,7 @@ db.exec(`
     file_path TEXT NOT NULL,
     uploaded_by INTEGER,
     view_count INTEGER DEFAULT 0,
+    status INTEGER,
     created_at TEXT DEFAULT (datetime('now','localtime')),
     updated_at TEXT DEFAULT (datetime('now','localtime')),
     FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE SET NULL
@@ -71,6 +72,7 @@ if (!adminExists) {
       "sample1.pdf",
       1,
       120,
+      1,
     ],
     [
       "Trọn bộ bài giảng Lập trình C",
@@ -79,6 +81,7 @@ if (!adminExists) {
       "sample2.pptx",
       1,
       95,
+      1,
     ],
     [
       "Ebook Vật Lý đại cương 1",
@@ -87,6 +90,7 @@ if (!adminExists) {
       "sample3.pdf",
       1,
       78,
+      1,
     ],
     [
       "Tài liệu môn Cơ sở dữ liệu HUST",
@@ -95,6 +99,7 @@ if (!adminExists) {
       "sample4.pdf",
       1,
       210,
+      1,
     ],
     [
       "Giáo trình triết học Mác - Lênin",
@@ -103,6 +108,7 @@ if (!adminExists) {
       "sample5.pdf",
       1,
       55,
+      1,
     ],
     [
       "Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành)",
@@ -111,6 +117,7 @@ if (!adminExists) {
       "sample6.pdf",
       1,
       42,
+      1,
     ],
     [
       "Xác suất thống kê - Tổng hợp lý thuyết",
@@ -119,6 +126,7 @@ if (!adminExists) {
       "sample7.pdf",
       1,
       88,
+      1,
     ],
     [
       "Lập trình Python cho người mới bắt đầu",
@@ -127,10 +135,11 @@ if (!adminExists) {
       "sample8.pdf",
       1,
       145,
+      1,
     ],
   ];
   const insertDoc = db.prepare(
-    "INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count) VALUES (?, ?, ?, ?, ?, ?)",
+    "INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
   );
   docs.forEach((d) => insertDoc.run(...d));
 

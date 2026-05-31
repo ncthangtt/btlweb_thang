@@ -5,7 +5,7 @@ const db = new Database(path.join(__dirname, '../astudy.db'));
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
-// Wrapper tương thích với mysql2 API: execute(sql, params) => [rows|result, []]
+// Hàm wrapper giả lập mysql2 API cũ để cứu các file như auth.js
 const execute = (sql, params = []) => {
   return new Promise((resolve, reject) => {
     try {
@@ -23,4 +23,9 @@ const execute = (sql, params = []) => {
   });
 };
 
-module.exports = { execute };
+// ĐÓNG GÓI LAI (HYBRID) - Chấp mọi kiểu import từ file cũ đến file mới
+const dbModule = execute;       // Khi gọi dạng hàm: pool.execute() vẫn chạy ngon
+dbModule.execute = execute;     // Phòng trường hợp gọi pool.execute() dạng đối tượng
+dbModule.db = db;              // Cung cấp bộ lõi db gốc cho trang admin dùng .prepare()
+
+module.exports = dbModule;

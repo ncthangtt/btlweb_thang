@@ -13,11 +13,11 @@
 
 <section class="section">
   <div class="container">
-    <h2 class="section-title">🔥 Tài liệu nổi bật</h2>
+    <h2 class="section-title"><img src="/image/hot.png" alt="images"> Tài liệu nổi bật</h2>
     <div class="doc-grid">
       <% featured.forEach(doc => { %>
       <a href="/documents/<%= doc.id %>" class="doc-card">
-        <i class="fa-solid <%= doc.subject==='Lập trình'?'fa-database':doc.subject==='Toán cao cấp'?'fa-calculator':doc.subject==='Lý đại cương'?'fa-atom':doc.subject==='Hóa đại cương'?'fa-flask-vial':doc.subject==='Triết học'?'fa-book':'fa-file-lines' %>"></i>
+        <img src="<%= doc.subject==='Lập trình'?'/image/it.png':doc.subject==='Toán cao cấp'?'/image/math.png':doc.subject==='Lý đại cương'?'/image/physics.png':doc.subject==='Hóa đại cương'?'/image/science.png':doc.subject==='Triết học'?'/image/philosophy.png':'/image/file.png' %>" alt="images">
         <div class="doc-info">
           <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
           <h3 class="doc-title"><%= doc.title %></h3>
@@ -34,11 +34,11 @@
 
 <section class="section section-alt">
   <div class="container">
-    <h2 class="section-title">🆕 Tài liệu mới nhất</h2>
+    <h2 class="section-title"><img src="/image/new.png" alt="images"> Tài liệu mới nhất</h2>
     <div class="doc-grid">
       <% recent.forEach(doc => { %>
       <a href="/documents/<%= doc.id %>" class="doc-card">
-        <i class="fa-solid <%= doc.subject==='Lập trình'?'fa-database':doc.subject==='Toán cao cấp'?'fa-calculator':doc.subject==='Lý đại cương'?'fa-atom':doc.subject==='Hóa đại cương'?'fa-flask-vial':doc.subject==='Triết học'?'fa-book':'fa-file-lines' %>"></i>
+        <img src="<%= doc.subject==='Lập trình'?'/image/it.png':doc.subject==='Toán cao cấp'?'/image/math.png':doc.subject==='Lý đại cương'?'/image/physics.png':doc.subject==='Hóa đại cương'?'/image/science.png':doc.subject==='Triết học'?'/image/philosophy.png':'/image/file.png' %>" alt="images">
         <div class="doc-info">
           <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
           <h3 class="doc-title"><%= doc.title %></h3>
@@ -58,25 +58,25 @@
 
 <section class="section features">
   <div class="container">
-    <h2 class="section-title">Tại sao chọn A+ Study?</h2>
+    <h2 class="section-title"><img src="/image/why.png" alt="images">Tại sao chọn A+ Study?</h2>
     <div class="feature-grid">
       <div class="feature-card">
-        <div class="feature-icon">📖</div>
+        <img class="feature-icon" src="/image/free.png" alt="images">
         <h3>Miễn phí hoàn toàn</h3>
         <p>Tải về không giới hạn, không cần trả phí</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🎓</div>
+        <img class="feature-icon" src="/image/highquality.png" alt="images">
         <h3>Chất lượng cao</h3>
         <p>Tài liệu được kiểm duyệt bởi cộng đồng</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🔄</div>
+        <img class="feature-icon" src="/image/update.png" alt="images">
         <h3>Cập nhật liên tục</h3>
         <p>Thêm tài liệu mới mỗi ngày từ sinh viên</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🤝</div>
+        <img class="feature-icon" src="/image/community.png" alt="images">
         <h3>Cộng đồng</h3>
         <p>Kết nối với hàng nghìn sinh viên toàn quốc</p>
       </div>
