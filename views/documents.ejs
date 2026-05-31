@@ -14,9 +14,11 @@
         <input type="text" name="q" value="<%= q %>" placeholder="🔍 Tìm kiếm tài liệu..." class="search-input">
         <select name="subject" class="subject-select">
           <option value="">Tất cả môn học</option>
-          <% subjects.forEach(s => { %>
-            <option value="<%= s.subject %>" <%= selectedSubject === s.subject ? 'selected' : '' %>><%= s.subject %></option>
-          <% }) %>
+          <% subjects.forEach(subjectName => { %>
+  <option value="<%= subjectName %>" <%= selectedSubject === subjectName ? 'selected' : '' %>>
+    <%= subjectName %>
+  </option>
+<% }) %>
         </select>
         <button type="submit" class="btn btn-primary">Tìm kiếm</button>
         <% if (q || selectedSubject) { %>
