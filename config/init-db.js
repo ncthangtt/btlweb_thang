@@ -28,6 +28,7 @@ db.exec(`
     file_path TEXT NOT NULL,
     uploaded_by INTEGER,
     view_count INTEGER DEFAULT 0,
+    status INTEGER,
     created_at TEXT DEFAULT (datetime('now','localtime')),
     updated_at TEXT DEFAULT (datetime('now','localtime')),
     FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE SET NULL
@@ -61,76 +62,84 @@ if (!adminExists) {
   const hash = bcrypt.hashSync("admin123", 10);
   db.prepare(
     "INSERT INTO users (username, password, email, role) VALUES (?, ?, ?, ?)",
-  ).run("admin", hash, "admin@hoctap.vn", "admin");
+  ).run("admin", hash, "admin@study.vn", "admin");
 
   const docs = [
     [
       "Tài liệu Giải tích 1",
       "Tổng hợp tài liệu Giải tích 1 đầy đủ: giáo trình, bài giảng, đề thi,...",
       "Toán cao cấp",
-      "sample1.pdf",
+      "giaitich1.pdf",
       1,
       120,
+      1,
     ],
     [
       "Trọn bộ bài giảng Lập trình C",
       "Slide bài giảng lập trình C cơ bản đến nâng cao",
       "Lập trình",
-      "sample2.pptx",
+      "LapTrinhC.pdf",
       1,
       95,
+      1,
     ],
     [
       "Ebook Vật Lý đại cương 1",
       "Tài liệu Vật lý đại cương cho sinh viên",
       "Lý đại cương",
-      "sample3.pdf",
+      "ebookvldc1.pdf",
       1,
       78,
+      1,
     ],
     [
       "Tài liệu môn Cơ sở dữ liệu HUST",
       "Tổng hợp các file tài liệu môn cơ sở dữ liệu",
       "Lập trình",
-      "sample4.pdf",
+      "cosodulieu.pdf",
       1,
       210,
+      1,
     ],
     [
       "Giáo trình triết học Mác - Lênin",
       "Tổng hợp lý thuyết triết học",
       "Triết học",
-      "sample5.pdf",
+      "trietmac.pdf",
       1,
       55,
+      1,
     ],
     [
       "Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành)",
       "Dưới đây là tổng hợp các file tài liệu Hóa đại cương mà mình sưu tầm được",
       "Hóa đại cương",
-      "sample6.pdf",
+      "hoadaicuong.pdf",
       1,
       42,
+      1,
     ],
     [
       "Xác suất thống kê - Tổng hợp lý thuyết",
       "Toàn bộ lý thuyết xác suất kèm ví dụ minh họa.",
       "Toán cao cấp",
-      "sample7.pdf",
+      "xacsuat.pdf",
       1,
       88,
+      1,
     ],
     [
       "Lập trình Python cho người mới bắt đầu",
       "Học Python từ zero, phù hợp cho sinh viên không có nền tảng lập trình.",
       "Lập trình",
-      "sample8.pdf",
+      "python.pdf",
       1,
       145,
+      1,
     ],
   ];
   const insertDoc = db.prepare(
-    "INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count) VALUES (?, ?, ?, ?, ?, ?)",
+    "INSERT INTO documents (title, description, subject, file_path, uploaded_by, view_count, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
   );
   docs.forEach((d) => insertDoc.run(...d));
 

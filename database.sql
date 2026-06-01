@@ -16,6 +16,7 @@ CREATE TABLE documents (
   file_path VARCHAR(255) NOT NULL,
   uploaded_by INT,
   view_count INT DEFAULT 0,
+  status INT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE
@@ -61,47 +62,53 @@ VALUES (
     'Tài liệu Giải tích 1',
     'Tổng hợp tài liệu Giải tích 1 đầy đủ: giáo trình, bài giảng, đề thi,...',
     'Toán cao cấp',
-    'sample1.pdf',
+    'giaitich1.pdf',
     1,
-    120
+    120,
+    1
   ),
   (
-    'Trọn bộ bài giảng Lập trình C',
-    'Slide bài giảng lập trình C cơ bản đến nâng cao',
-    'Lập trình',
-    'sample2.pptx',
+    ' Trọn bộ bài giảng Lập trình C ',
+    ' Slide bài giảng lập trình C cơ bản đến nâng cao ',
+    ' Lập trình ',
+    ' LapTrinhC.pdf',
     1,
-    95
+    95,
+    1
   ),
   (
-    'Ebook Vật Lý đại cương 1',
-    'Tài liệu Vật lý đại cương cho sinh viên',
-    'Lý đại cương',
-    'sample3.pdf',
+    ' Ebook Vật Lý đại cương 1 ',
+    ' Tài liệu Vật lý đại cương cho sinh viên ',
+    ' Lý đại cương ',
+    ' ebookvldc.pdf ',
     1,
-    78
+    78,
+    1
   ),
   (
-    'Tài liệu môn Cơ sở dữ liệu HUST',
-    'Tổng hợp các file tài liệu môn cơ sở dữ liệu',
-    'Lập trình',
-    'sample4.pdf',
+    ' Tài liệu môn Cơ sở dữ liệu HUST ',
+    ' Tổng hợp các file tài liệu môn cơ sở dữ liệu ',
+    ' Lập trình ',
+    ' cosodulieu.pdf ',
     1,
-    210
+    210,
+    1
   ),
   (
-    'Giáo trình triết học Mác - Lênin',
-    'Tổng hợp lý thuyết triết học',
-    'Triết học',
-    'sample5.pptx',
+    ' Giáo trình triết học Mác - Lênin ',
+    ' Tổng hợp lý thuyết triết học ',
+    ' Triết học ',
+    ' trietmac.pptx ',
     1,
-    55
+    55,
+    1
   ),
   (
-    'Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành)',
-    'Dưới đây là tổng hợp các file tài liệu Hóa đại cương mà mình sưu tầm được',
-    'Hóa đại cương',
-    'sample6.pdf',
+    ' Tổng hợp tài liệu môn Hóa đại cương (nhiều nhóm ngành) ',
+    ' Dưới đây là tổng hợp các file tài liệu Hóa đại cương mà mình sưu tầm được ',
+    ' Hóa đại cương ',
+    ' hoadaicuong.pdf ',
     1,
-    42
+    42,
+    1
   );

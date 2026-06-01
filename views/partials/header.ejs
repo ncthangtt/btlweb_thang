@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>A+ Study</title>
-  <link rel="icon" type="image/png" sizes="3000x3000" href="/image/logoweb.svg">
+  <link rel="icon" type="image/png" href="/image/logoweb.svg">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
     </a>
 
     <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
     </button>
 
     <nav class="main-nav" id="mainNav">
@@ -36,10 +36,18 @@
             <li><a href="/documents">Tất cả các môn</a></li>
           </ul>
         </li>
-        <% if (user) { %>
-          <li><a href="/upload">Đăng tải</a></li>
-        <% } %>
         <li><a href="/about">Giới thiệu</a></li>
+        <% if (!user) { %>
+        <li class="log-in"><a href="/auth/login" >Đăng nhập</a></li>
+        <% } %>
+        <% if (user) { %>
+          <li class="profile"><a href="/user-info" >Trang cá nhân</a></li>
+          <li><a href="/upload">Đăng tải</a></li>
+          <li class="log-out"><a href="/auth/logout" >Đăng xuất</a></li>
+        <% } %>
+        <% if (user && user.role === 'admin') { %>
+          <li class="profile"><a href="/admin" >Quản trị</a></li>
+        <% } %>
       </ul>
     </nav>
 
