@@ -1,6 +1,5 @@
 node_modules/
-!public/uploads/.gitkeep
 .env
 *.log
 CLAUDE.md
-.claude
+.claude/
