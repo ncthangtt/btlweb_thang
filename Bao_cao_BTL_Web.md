@@ -37,10 +37,31 @@ Xây dựng một nền tảng web cho phép sinh viên chia sẻ và tìm kiế
 | 11 | Quản trị: Thống kê hệ thống | Hoàn thành | SUM view, COUNT records |
 | 12 | Quản trị: Duyệt & CRUD tài liệu | Hoàn thành | Quản lý trạng thái duyệt bài |
 
-### 1.3. Bảng phân công công việc
-*(Sinh viên tự điền tên vào các mục tương ứng)*
-- **SV 1:** Thiết kế Database, Xây dựng Backend API, Middleware, Trang Quản trị.
-- **SV 2:** Thiết kế Giao diện (HTML/CSS), Xử lý Logic Client (JS), AJAX, Responsive.
+### 1.3. Bảng tổng kết chức năng phần mềm đã thực hiện
+
+Dựa trên yêu cầu của đề tài và tiêu chí đánh giá, nhóm đã hoàn thành đầy đủ các nhóm chức năng chính với độ ổn định cao:
+
+| STT | Nhóm chức năng | Chức năng chi tiết | Trạng thái |
+|-----|----------------|-------------------|------------|
+| 1 | **Hệ thống & Auth** | Đăng ký, Đăng nhập, Đăng xuất, Phân quyền Admin/User | Hoàn thành |
+| 2 | **Giao diện (UI/UX)** | Layout Server-side, Responsive (3 breakpoint), Menu Dropdown | Hoàn thành |
+| 3 | **Tương tác (Front)** | Scroll-to-top, Popup quảng cáo (60s delay), CSS Animations | Hoàn thành |
+| 4 | **Nội dung (Core)** | Danh sách tài liệu, Lọc theo môn học, Tìm kiếm, Trang chi tiết | Hoàn thành |
+| 5 | **Tương tác (Back)** | Bình luận AJAX, Đánh giá sao, Lọc từ ngữ vi phạm (Blacklist) | Hoàn thành |
+| 6 | **Quản trị (Admin)** | Dashboard thống kê, Duyệt tài liệu, CRUD Tài liệu/Bình luận | Hoàn thành |
+
+---
+
+### 1.5. Bảng phân công công việc, nhiệm vụ của từng thành viên
+
+Để đảm bảo tiến độ và chất lượng chuyên môn theo phong cách làm việc tại Bách khoa, nhóm đã phân chia nhiệm vụ cụ thể dựa trên năng lực chuyên môn của từng thành viên như sau:
+
+| Thành viên | Vai trò | Nhiệm vụ cụ thể | Kỹ thuật sử dụng | Hoàn thành |
+|------------|---------|-----------------|------------------|------------|
+| **Trần Thế Quang** | Frontend Lead | - Thiết kế cấu trúc Layout dùng chung (Partials).<br>- Xây dựng hệ thống Responsive cho Mobile/Tablet/Desktop.<br>- Xử lý Menu chính và Submenu đa cấp. | HTML5 Semantic, CSS Flexbox/Grid, Media Queries, CSS Position/Hover effects. | Tốt |
+| **Vương Thị Quỳnh Giang** | Frontend Dev | - Cài đặt nút cuộn đầu trang (Scroll-to-top).<br>- Thực hiện các hiệu ứng chuyển động CSS.<br>- Xử lý Popup quảng cáo và lưu trạng thái qua LocalStorage.<br>- Viết logic AJAX cho phần tương tác Client. | JavaScript ES6 (Scroll Events, setTimeout), CSS Keyframes/Transition, LocalStorage API, Fetch API. | Tốt |
+| **Hoàng Mạc Gia Phú** | Backend Lead | - Thiết kế kiến trúc CSDL và khởi tạo dữ liệu.<br>- Xây dựng hệ thống Xác thực người dùng (Auth).<br>- Thiết lập cấu trúc MVC và Dynamic Routing cho tài liệu. | SQLite (better-sqlite3), bcryptjs (Hashing), express-session, Dynamic Routes (:id), SQL Prepared Statements. | Tốt |
+| **Nguyễn Công Thắng** | Fullstack Dev | - Phát triển hệ thống Bình luận với bộ lọc từ khóa xấu (Blacklist).<br>- Xây dựng trang Dashboard quản trị hệ thống.<br>- Thực hiện chức năng CRUD và thống kê lượt xem. | Logic Array Filtering/Regex, EJS Template Logic, SQL Aggregate functions (SUM, COUNT), CRUD Operations. | Tốt |
 
 ### 1.4. Tổng kết kỹ thuật sử dụng
 - **Frontend:** HTML5, CSS3 (Flexbox, Grid, Media Queries, Keyframes), JavaScript ES6.
