@@ -1,8 +1,14 @@
+<!-- [Nhiệm vụ: Hoàng Mạc Gia Phú & Trần Thế Quang] -->
+<!-- Chức năng: Trang thông tin cá nhân người dùng -->
+<!-- Tiêu chí: Hiển thị Profile người dùng và giao diện cá nhân hóa -->
+
 <%- include('partials/header', { title: 'Thông tin người dùng' }) %>
 <div class="background">
     <div class="profile-container">
+        <!-- Banner trang trí phía trên -->
         <div class="profile-header"></div>
 
+        <!-- Thông tin chính: Avatar và Tên đăng nhập -->
         <div class="profile-meta-wrapper">
             <div class="user-main-info">
                 <div class="avatar-box">
@@ -22,7 +28,7 @@
         </div>
 
         <div class="profile-body">
-            
+            <!-- Cột trái: Danh sách chi tiết thông tin -->
             <div class="info-card">
                 <div class="card-title-wrapper">
                     <h3>Thông tin tài khoản</h3>
@@ -71,6 +77,7 @@
                 </div>
             </div>
 
+            <!-- Cột phải: Các chức năng bảo mật và đăng xuất -->
             <div class="right-column">
                 <div class="security-banner">
                     <div class="security-left">

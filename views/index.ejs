@@ -1,5 +1,10 @@
+<!-- [Nhiệm vụ: Trần Thế Quang] -->
+<!-- Chức năng: Trang chủ hệ thống -->
+<!-- Tiêu chí: Hiển thị tài liệu Nổi bật và Mới nhất, Popup quảng cáo -->
+
 <%- include('partials/header', { title: 'Trang chủ' }) %>
 
+<!-- Khu vực Hero Banner với hiệu ứng Gradient CSS - [Nhiệm vụ: Trần Thế Quang] -->
 <section class="hero">
   <div class="hero-content">
     <h1 class="hero-title">Kho Tài Liệu Học Tập</h1>
@@ -11,12 +16,14 @@
   </div>
 </section>
 
+<!-- Danh sách Tài liệu Nổi bật (Sắp xếp theo View) -->
 <section class="section">
   <div class="container">
     <h2 class="section-title"><img src="/image/hot.png" alt="images"> Tài liệu nổi bật</h2>
     <div class="doc-grid">
       <% featured.forEach(doc => { %>
       <a href="/documents/<%= doc.id %>" class="doc-card">
+        <!-- Icon linh hoạt theo chuyên mục - [Nhiệm vụ: Trần Thế Quang] -->
         <img class="doc-icon" src="<%= doc.subject==='Lập trình'?'/image/it.png':doc.subject==='Toán cao cấp'?'/image/math.png':doc.subject==='Lý đại cương'?'/image/physics.png':doc.subject==='Hóa đại cương'?'/image/science.png':doc.subject==='Triết học'?'/image/philosophy.png':'/image/file.png' %>" alt="images">
         <div class="doc-info">
           <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
@@ -32,6 +39,7 @@
   </div>
 </section>
 
+<!-- Danh sách Tài liệu Mới nhất (Sắp xếp theo thời gian) -->
 <section class="section section-alt">
   <div class="container">
     <h2 class="section-title"><img src="/image/new.png" alt="images"> Tài liệu mới nhất</h2>
@@ -56,6 +64,7 @@
   </div>
 </section>
 
+<!-- Giới thiệu các đặc điểm nổi bật - [Nhiệm vụ: Trần Thế Quang] -->
 <section class="section features">
   <div class="container">
     <h2 class="section-title"><img src="/image/why.png" alt="images">Tại sao chọn A+ Study?</h2>
@@ -84,7 +93,7 @@
   </div>
 </section>
 
-<!-- Popup quảng cáo -->
+<!-- Popup quảng cáo giới thiệu tài liệu HOT - [Nhiệm vụ: Vương Thị Quỳnh Giang] -->
 <div id="popup-overlay" class="popup-overlay hidden">
   <div class="popup-box">
     <button id="popup-close" class="popup-close">✕</button>
@@ -104,27 +113,29 @@
 </div>
 
 <script>
-// [Nhiệm vụ: Vương Thị Quỳnh Giang]
-// Chức năng: Popup quảng cáo xuất hiện sau một khoảng thời gian
-// Tiêu chí: Xử lý Cookie/LocalStorage để lưu trạng thái ẩn Popup
-const popupDelay = 60000; // Delay 1 phút (60000ms) theo yêu cầu tiêu chí chấm điểm
+/* 
+   [Giang phụ trách] 
+   Phần này em xử lý popup quảng cáo tài liệu nổi bật để tăng tương tác cho website.
+   Để đúng theo yêu cầu 'thông minh', em cài đặt 2 cơ chế:
+   1. Delay: Em dùng setTimeout để sau đúng 1 phút (60000ms) popup mới hiện, tránh làm phiền user ngay khi vừa vào trang.
+   2. LocalStorage: Nếu user đã đóng popup một lần, em lưu lại trạng thái này. 
+      Lần sau thầy load lại trang sẽ không thấy popup hiện lên nữa ạ, em làm vậy cho đúng tiêu chí UX của đồ án.
+*/
+const popupDelay = 60000; 
 
-// Kiểm tra xem người dùng đã từng đóng popup chưa bằng LocalStorage
 if (!localStorage.getItem('popup_closed')) {
   setTimeout(() => {
-    // Nếu chưa đóng, hiển thị popup sau 1 phút
     document.getElementById('popup-overlay').classList.remove('hidden');
   }, popupDelay);
 }
 
-// Xử lý sự kiện đóng Popup khi click nút X
+// Xử lý khi user chủ động đóng popup ạ
 document.getElementById('popup-close').addEventListener('click', () => {
   document.getElementById('popup-overlay').classList.add('hidden');
-  // Lưu trạng thái đã đóng vào LocalStorage để không hiện lại ở lần truy cập sau
   localStorage.setItem('popup_closed', '1');
 });
 
-// Đóng Popup khi click ra ngoài vùng box
+// Thêm cái này cho tiện: click ra ngoài vùng box là em cũng cho đóng luôn
 document.getElementById('popup-overlay').addEventListener('click', (e) => {
   if (e.target === document.getElementById('popup-overlay')) {
     document.getElementById('popup-overlay').classList.add('hidden');

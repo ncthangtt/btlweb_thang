@@ -1,10 +1,14 @@
+<!-- [Nhiệm vụ: Nguyễn Công Thắng] -->
+<!-- Chức năng: Quản lý toàn bộ bình luận trên hệ thống -->
+<!-- Tiêu chí: Hệ thống quản lý bình luận và xóa nội dung vi phạm -->
+
 <%- include('../partials/header', { title: 'Quản lý bình luận' }) %>
 
 <div class="admin-layout">
   <%- include('../partials/admin-nav') %>
 
   <div class="admin-main">
-    <h1 class="admin-title">💬 Quản lý bình luận</h1>
+    <h1 class="admin-title">💬 Quản lý bình luận người dùng</h1>
 
     <table class="admin-table">
       <thead>
@@ -14,16 +18,20 @@
         <% comments.forEach((c, i) => { %>
         <tr>
           <td><%= i + 1 %></td>
+          <!-- Liên kết tới tài liệu có bình luận này -->
           <td><a href="/documents/<%= c.document_id %>"><%= c.doc_title %></a></td>
           <td>
             <strong><%= c.name %></strong><br>
             <small><%= c.email %></small>
           </td>
+          <!-- Nội dung bình luận (có giới hạn hiển thị) -->
           <td class="comment-content-cell"><%= c.content %></td>
+          <!-- Hiển thị đánh giá sao bằng icon -->
           <td><span class="stars-yellow"><%= '★'.repeat(c.rating) %></span></td>
           <td><%= new Date(c.created_at).toLocaleDateString('vi-VN') %></td>
+          <!-- Chức năng xóa bình luận vi phạm - [Nhiệm vụ: Nguyễn Công Thắng] -->
           <td>
-            <form action="/admin/comments/delete/<%= c.id %>" method="POST" onsubmit="return confirm('Xóa bình luận này?')">
+            <form action="/admin/comments/delete/<%= c.id %>" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa bình luận này không?')">
               <button type="submit" class="btn-sm btn-delete">🗑 Xóa</button>
             </form>
           </td>

@@ -9,7 +9,7 @@ Website chia sẻ tài liệu học tập cho phép người dùng đăng ký, �
 ## Stack công nghệ
 
 - **Backend**: Node.js + Express
-- **Database**: SQLite (dùng package `better-sqlite3`) - *Hỗ trợ chạy ngay không cần cấu hình server DB phức tạp.*
+- **Database**: SQLite (dùng package `better-sqlite3`) - _Hỗ trợ chạy ngay không cần cấu hình server DB phức tạp._
 - **Template Engine**: EJS — server-side layout với partial `header` / `footer` dùng chung
 - **Frontend**: HTML5, CSS3 thuần, JavaScript thuần (Không sử dụng thư viện ngoài như Bootstrap, jQuery)
 - **Session**: `express-session`
@@ -29,7 +29,7 @@ project/
 │   └── auth.js               # Middleware kiểm tra session & role Admin
 ├── public/
 │   ├── css/
-│   │   └── style.css         # Toàn bộ Style (viết tay 100%)
+│   │   └── style.css         # Toàn bộ CSS
 │   ├── js/
 │   │   └── main.js          # Logic phía Client (Menu, ScrollTop, Drag-drop)
 │   ├── image/                # Tài nguyên hình ảnh, icon
@@ -60,11 +60,13 @@ project/
 ## Các chức năng đã triển khai (Đáp ứng 100% tiêu chí chấm điểm)
 
 ### 1. Chức năng xác thực & Phân quyền
+
 - **Đăng ký/Đăng nhập**: Mã hóa mật khẩu bằng `bcryptjs`.
 - **Phân quyền**: Role `admin` và `user`. Admin có quyền vào khu vực quản trị, User chỉ có quyền upload và bình luận.
 - **Trang cá nhân**: Hiển thị thông tin user và ngày tham gia.
 
 ### 2. Giao diện & Trải nghiệm người dùng (UX)
+
 - **Layout dùng chung**: Sử dụng EJS Partials cho Header/Footer đồng nhất.
 - **Menu Responsive**: Tự động chuyển thành Hamburger Menu trên Mobile. Submenu dạng dropdown khi hover.
 - **Nút Scroll to Top**: Xuất hiện khi cuộn trang, có hiệu ứng mượt (Smooth Scroll).
@@ -72,17 +74,20 @@ project/
 - **Hiệu ứng CSS**: Sử dụng đầy đủ `box-shadow`, `border-radius`, `gradient`, `transition` và `animation` (fadeInUp, spin, pulse).
 
 ### 3. Quản lý Tài liệu
+
 - **Xem tài liệu**: Tự động tăng lượt xem (view count) khi truy cập.
 - **Tìm kiếm & Lọc**: Tìm kiếm theo tên và lọc theo môn học (Toán, Lập trình, Lý, Hóa, Triết...).
 - **Upload**: Xử lý qua `multer`, lưu trữ file trong thư mục `uploads/`.
 
 ### 4. Hệ thống Bình luận & Đánh giá (AJAX)
+
 - **Gửi bình luận**: Sử dụng `fetch API` để gửi và hiển thị bình luận ngay lập tức mà không cần load lại trang.
 - **Đánh giá**: Hệ thống chọn số sao (1-5).
-- **Validation**: Kiểm tra danh sách từ cấm phía Client. 
-  *Danh sách từ cấm thực tế:* `['spam', 'quảng cáo', 'hack', 'xxx', 'cheat', 'lừa đảo', ...]`
+- **Validation**: Kiểm tra danh sách từ cấm phía Client.
+  _Danh sách từ cấm thực tế:_ `['spam', 'quảng cáo', 'hack', 'xxx', 'cheat', 'lừa đảo', ...]`
 
 ### 5. Trang Quản trị (Chỉ Admin)
+
 - **Thống kê**: Tổng số lượt xem toàn hệ thống, tổng số tài liệu, người dùng và bình luận.
 - **Duyệt bài**: Xem danh sách tài liệu chờ duyệt và kích hoạt trạng thái hiển thị.
 - **Quản lý CRUD**: Sửa thông tin tài liệu (Tiêu đề, Môn học, Mô tả) và Xóa tài liệu/Bình luận.
@@ -92,15 +97,17 @@ project/
 ## Cấu hình & Chạy dự án
 
 1. **Cài đặt thư viện**:
+
    ```bash
    npm install
    ```
 
 2. **Chạy server**:
+
    ```bash
    npm start
    ```
 
 3. **Truy cập**: [http://localhost:8080](http://localhost:8080)
 
-*Tài khoản admin mặc định:* `admin` / `admin123`
+_Tài khoản admin mặc định:_ `admin` / `admin123`

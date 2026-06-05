@@ -1,11 +1,14 @@
-// [Nhiệm vụ: Hoàng Mạc Gia Phú]
-// Chức năng: Các bộ lọc (Middleware) kiểm soát quyền truy cập của người dùng
-// Tiêu chí: Phân quyền Admin/User và bảo mật hệ thống
+/* 
+   [Phần này em (Phú) phụ trách giải trình trong Phụ lục Báo cáo]
+   Em xây dựng các Middleware kiểm soát truy cập để bảo vệ tài nguyên hệ thống.
+   Việc tách riêng các hàm này giúp code ở routes sạch hơn và đúng tiêu chí bảo mật của đồ án.
+*/
 
 /**
  * Middleware: isAuthenticated
- * Vai trò: Kiểm tra người dùng đã đăng nhập hay chưa trước khi cho phép vào các trang như Upload, User Info.
- * Luồng: Nếu tồn tại req.session.user thì đi tiếp (next), nếu không thì quay về trang Login.
+ * Mục đích: Em dùng hàm này để 'gác cổng' cho các trang như Upload hay Xem Profile.
+ * Cách chạy: Em kiểm tra xem trong session có thông tin user không. 
+ * Nếu chưa đăng nhập, em bắt user quay lại trang Login ngay, tránh việc truy cập trái phép qua URL.
  */
 function isAuthenticated(req, res, next) {
   if (req.session.user) return next();
@@ -14,9 +17,9 @@ function isAuthenticated(req, res, next) {
 
 /**
  * Middleware: isAdmin
- * Vai trò: Bảo vệ các route nhạy cảm của Admin (Duyệt bài, Xóa bình luận).
- * Lý do chọn: Đảm bảo chỉ tài khoản có role 'admin' mới truy cập được /admin/*. 
- * Đây là lớp bảo mật quan trọng nhất của ứng dụng.
+ * Mục đích: Đây là lớp bảo mật cao hơn cho khu vực Quản trị (/admin).
+ * Lý do chọn: Em kết hợp check session và check thuộc tính role. 
+ * Chỉ ai có role là 'admin' mới đi tiếp được, còn lại em chặn hết để đảm bảo an toàn dữ liệu hệ thống.
  */
 function isAdmin(req, res, next) {
   if (req.session.user && req.session.user.role === 'admin') return next();

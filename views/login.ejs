@@ -1,3 +1,7 @@
+<!-- [Nhiệm vụ: Hoàng Mạc Gia Phú] -->
+<!-- Chức năng: Giao diện Đăng nhập -->
+<!-- Tiêu chí: Form xác thực người dùng và hiển thị thông báo lỗi -->
+
 <%- include('partials/header', { title: 'Đăng nhập' }) %>
 
 <div class="auth-page">
@@ -6,6 +10,7 @@
     <h1>Đăng nhập</h1>
     <p class="auth-sub">Chào mừng trở lại A+ Study</p>
 
+    <!-- Hiển thị lỗi nếu sai tài khoản/mật khẩu -->
     <% if (error) { %>
       <div class="alert alert-error"><%= error %></div>
     <% } %>

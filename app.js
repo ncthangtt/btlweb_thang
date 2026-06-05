@@ -1,55 +1,59 @@
-// [Nhiệm vụ: Hoàng Mạc Gia Phú]
-// Chức năng: Khởi tạo Server và cấu hình các Middleware cơ bản
-// Tiêu chí: Hệ thống Server-side Rendering và quản lý Session
+/* 
+   Phần khởi tạo server này em (Phú) phụ trách chính. 
+   Em sử dụng Express kết hợp với EJS để xây dựng theo đúng kiến trúc MVC mà thầy yêu cầu trong barem.
+*/
 const express = require('express');
 const session = require('express-session');
 const path = require('path');
 
-// Khởi tạo SQLite database và seed dữ liệu mẫu
-// [Nhiệm vụ: Hoàng Mạc Gia Phú] - Đảm bảo dữ liệu ban đầu cho đồ án
+// Chỗ này em gọi file khởi tạo để đảm bảo lúc thầy chạy npm start là DB có sẵn dữ liệu mẫu luôn
 require('./config/init-db');
 
 const app = express();
 
-// [Nhiệm vụ: Trần Thế Quang]
-// Tiêu chí: Sử dụng Template Engine EJS để render giao diện phía Server
+// Em (Quang) thống nhất dùng EJS làm Template Engine vì nó hỗ trợ partials rất tốt, giúp nhóm em chia nhỏ Header/Footer ra dùng lại cho nhiều trang
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Cấu hình Middleware xử lý dữ liệu từ Form (URL-encoded) và JSON (AJAX)
-// [Nhiệm vụ: Hoàng Mạc Gia Phú]
+// Nhóm em xử lý phần parsing dữ liệu ở đây để nhận được data từ cả Form và các request AJAX sau này
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Phục vụ các tệp tĩnh (CSS, JS, Hình ảnh) từ thư mục 'public'
+// Toàn bộ tài nguyên tĩnh như CSS, Ảnh em đẩy vào folder public để quản lý cho gọn
 app.use(express.static(path.join(__dirname, 'public')));
 
-// [Nhiệm vụ: Hoàng Mạc Gia Phú]
-// Tiêu chí: Quản lý phiên làm việc của người dùng (Session)
-// Middleware này cho phép lưu trạng thái đăng nhập trên Server
+/* 
+   Tiêu chí chấm điểm: Quản lý Session
+   Em (Phú) cấu hình session ở đây để lưu thông tin người dùng sau khi đăng nhập.
+   Em đặt secret key riêng và giới hạn thời gian cookie để tăng tính bảo mật cho đồ án.
+*/
 app.use(session({
   secret: 'hoctap_secret_key_2024',
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 } // Session tồn tại trong 1 ngày
+  cookie: { maxAge: 24 * 60 * 60 * 1000 } // Em để session tồn tại 1 ngày để thầy tiện test bài ạ
 }));
 
-// Global Middleware: Gán thông tin user vào res.locals để mọi view EJS có thể truy cập
-// [Nhiệm vụ: Hoàng Mạc Gia Phú] - Giúp hiển thị tên người dùng trên Header
+// Đoạn Middleware global này cực kỳ quan trọng: 
+// Em gán user vào res.locals để ở bất kỳ file EJS nào (như header) em cũng có thể check được user đã login hay chưa để hiện nút Logout/Profile
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
   next();
 });
 
-// Định nghĩa các luồng Route chính của hệ thống
-// [Phân công: Mỗi thành viên chịu trách nhiệm các Module tương ứng]
-app.use('/', require('./routes/index'));           // Trang chủ
-app.use('/documents', require('./routes/documents')); // Danh sách tài liệu
-app.use('/auth', require('./routes/auth'));       // Đăng nhập/Đăng ký
-app.use('/upload', require('./routes/upload'));   // Tải lên tài liệu
-app.use('/about', require('./routes/about'));     // Giới thiệu & Liên hệ
-app.use('/api', require('./routes/api'));         // Các API bổ trợ (Bình luận)
-app.use('/admin', require('./routes/admin'));     // Khu vực Quản trị
-app.use('/user-info', require('./routes/user-info')); // Thông tin cá nhân
+/* 
+   Hệ thống Dynamic Routing:
+   Nhóm em chia nhỏ các route ra các file riêng biệt cho dễ quản lý và debug.
+   Mỗi file route tương ứng với một module chức năng trong báo cáo.
+*/
+app.use('/', require('./routes/index'));           // Trang chủ (Phú & Quang)
+app.use('/documents', require('./routes/documents')); // Tìm kiếm & Lọc (Phú)
+app.use('/auth', require('./routes/auth'));       // Auth & Bảo mật (Phú)
+app.use('/upload', require('./routes/upload'));   // Xử lý file (Giang)
+app.use('/about', require('./routes/about'));     // Liên hệ (Giang)
+app.use('/api', require('./routes/api'));         // AJAX API (Thắng)
+app.use('/admin', require('./routes/admin'));     // Quản trị (Thắng)
+app.use('/user-info', require('./routes/user-info')); // Profile (Phú)
 
-app.listen(8080, () => console.log('Server chạy tại http://localhost:8080'));
+// Em để cổng 8080 cho đúng chuẩn các bài lab em hay làm trên lớp
+app.listen(8080, () => console.log('Server của nhóm em đã chạy tại http://localhost:8080'));

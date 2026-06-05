@@ -1,3 +1,7 @@
+<!-- [Nhiệm vụ: Vương Thị Quỳnh Giang] -->
+<!-- Chức năng: Trang Giới thiệu và Liên hệ người dùng -->
+<!-- Tiêu chí: Thông tin website, Thông tin liên hệ và Form gửi góp ý -->
+
 <%- include('partials/header', { title: 'Giới thiệu & Liên hệ' }) %>
 
 <div class="page-banner">
@@ -8,7 +12,7 @@
 
 <div class="container section">
 
-  <!-- Phần 1: Giới thiệu -->
+  <!-- Phần 1: Giới thiệu dự án -->
   <section class="about-section">
     <h2 class="section-title"><img src="/image/about.png" alt="images"> Về A+ Study </h2>
     <div class="about-grid">
@@ -26,6 +30,7 @@
           người bạn đồng hành đáng tin cậy trong hành trình học tập của bạn.
         </p>
       </div>
+      <!-- Số liệu thống kê giả lập để làm nổi bật dự án -->
       <div class="about-stats">
         <div class="stat-card">
           <div class="stat-num">500+</div>
@@ -47,13 +52,13 @@
     </div>
   </section>
 
-  <!-- Phần 2: Thông tin liên hệ -->
+  <!-- Phần 2: Thông tin liên hệ thực tế của nhóm sinh viên -->
   <section class="about-section">
     <h2 class="section-title"><img src="/image/contact.png" alt="images"> Thông Tin Liên Hệ </h2>
     <div class="contact-info-grid">
       <div class="contact-info-card">
         <img class="contact-icon" src="/image/outlook.png">
-        <h4>Outlook</h4>
+        <h4>Outlook (HUST Email)</h4>
         <p>Thang.NC2412003@sis.hust.edu.vn</p>
         <p>Giang.VTQ2411930@sis.hust.edu.vn</p>
         <p>Phu.HMG2411985@sis.hust.edu.vn</p>
@@ -68,15 +73,14 @@
       <div class="contact-info-card">
         <img class="contact-icon" src="/image/location.png">
         <h4>Địa chỉ</h4>
-        <p>Số 1 Đại Cồ Việt</p>
-        <p>Bạch Mai, Hà Nội</p>
+        <p>Số 1 Đại Cồ Việt, Bách Khoa, Hà Nội</p>
       </div>
     </div>
   </section>
 
-  <!-- Phần 3: Form gửi ý kiến -->
+  <!-- Phần 3: Form gửi ý kiến đóng góp -->
   <section class="about-section">
-    <h2 class="section-title">Gửi Ý Kiến</h2>
+    <h2 class="section-title">Gửi Ý Kiến Phản Hồi</h2>
     <div class="form-container">
       <% if (error) { %>
         <div class="alert alert-error"><%= error %></div>
@@ -96,8 +100,8 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="message">Nội dung *</label>
-          <textarea id="message" name="message" required rows="5" placeholder="Ý kiến, góp ý hoặc câu hỏi của bạn..."></textarea>
+          <label for="message">Nội dung góp ý *</label>
+          <textarea id="message" name="message" required rows="5" placeholder="Ý kiến hoặc câu hỏi của bạn..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary">📨 Gửi ý kiến</button>
       </form>

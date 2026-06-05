@@ -1,3 +1,7 @@
+<!-- [Nhiệm vụ: Nguyễn Công Thắng] -->
+<!-- Chức năng: Duyệt tài liệu do người dùng đăng tải -->
+<!-- Tiêu chí: Hệ thống duyệt bài (Pending Approval System) -->
+
 <%- include('../partials/header', { title: 'Quản lý tài liệu' }) %>
 
 <div class="admin-layout">
@@ -5,10 +9,11 @@
 
   <div class="admin-main">
     <div class="admin-header-row">
-      <h1 class="admin-title">📃 Duyệt tài liệu</h1>
-      <a href="/upload" class="btn btn-primary">+ Thêm tài liệu</a>
+      <h1 class="admin-title">📃 Danh sách chờ phê duyệt</h1>
+      <a href="/upload" class="btn btn-primary">+ Thêm tài liệu mới</a>
     </div>
 
+    <!-- Bảng tài liệu có status = 0 -->
     <table class="admin-table">
       <thead>
         <tr><th>#</th><th>Tiêu đề</th><th>Môn học</th><th>Người đăng</th><th>Ngày đăng</th><th>Thao tác</th></tr>
@@ -21,19 +26,22 @@
           <td><span class="badge"><%= doc.subject || 'Khác' %></span></td>
           <td><%= doc.username || 'Ẩn danh' %></td>
           <td><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></td>
+          <!-- Các nút hành động Duyệt/Sửa/Xóa - [Nhiệm vụ: Nguyễn Công Thắng] -->
           <td class="action-btns">
-  <form action="/admin/documents/approve/<%= doc.id %>" method="POST" style="display:inline">
-    <button type="submit" class="btn-sm btn-edit" style="background-color: #28a745; color: white; border: none; cursor: pointer; padding: 4px 8px; border-radius: 4px; margin-right: 4px;">
-      ✅ Duyệt
-    </button>
-  </form>
+            <!-- Form duyệt tài liệu: Chuyển status sang 1 -->
+            <form action="/admin/documents/approve/<%= doc.id %>" method="POST" style="display:inline">
+              <button type="submit" class="btn-sm btn-edit" style="background-color: #28a745; color: white; border: none; cursor: pointer; padding: 4px 8px; border-radius: 4px; margin-right: 4px;">
+                ✅ Duyệt bài
+              </button>
+            </form>
 
-  <a href="/admin/documents/edit/<%= doc.id %>" class="btn-sm btn-edit">✏️ Sửa</a>
+            <a href="/admin/documents/edit/<%= doc.id %>" class="btn-sm btn-edit">✏️ Sửa</a>
 
-  <form action="/admin/documents/delete/<%= doc.id %>" method="POST" style="display:inline" onsubmit="return confirm('Bạn chắc chắn muốn TỪ CHỐI và XÓA tài liệu này chứ?')">
-    <button type="submit" class="btn-sm btn-delete">🗑 Từ chối</button>
-  </form>
-</td>
+            <!-- Nút từ chối: Xóa tài liệu khỏi hệ thống -->
+            <form action="/admin/documents/delete/<%= doc.id %>" method="POST" style="display:inline" onsubmit="return confirm('Bạn chắc chắn muốn TỪ CHỐI và XÓA tài liệu này chứ?')">
+              <button type="submit" class="btn-sm btn-delete">🗑 Từ chối</button>
+            </form>
+          </td>
         </tr>
         <% }) %>
       </tbody>

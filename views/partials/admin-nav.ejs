@@ -1,10 +1,19 @@
+<!-- [Nhiệm vụ: Nguyễn Công Thắng] -->
+<!-- Chức năng: Sidebar điều hướng dành riêng cho Quản trị viên (Admin) -->
+<!-- Tiêu chí: Hệ thống Menu chuyên biệt và quản lý chức năng tập trung -->
+
 <aside class="admin-sidebar">
-  <div class="admin-logo">⚙️ Quản trị</div>
+  <div class="admin-logo">⚙️ Quản trị viên</div>
   <nav class="admin-nav">
-    <a href="/admin" class="admin-nav-item">📊 Tổng quan</a>
-    <a href="/admin/documents" class="admin-nav-item">📄 Tất cả tài liệu</a>
-    <a href="/admin/pending-document" class="admin-nav-item">📃 Duyệt tài liệu</a>
-    <a href="/admin/comments" class="admin-nav-item">💬 Bình luận</a>
-    <a href="/" class="admin-nav-item">🌐 Xem trang web</a>
+    <!-- Điều hướng tới Dashboard thống kê -->
+    <a href="/admin" class="admin-nav-item">📊 Tổng quan hệ thống</a>
+    <!-- Quản lý tài liệu: Sửa/Xóa -->
+    <a href="/admin/documents" class="admin-nav-item">📄 Quản lý tài liệu</a>
+    <!-- Duyệt các bài đăng mới từ người dùng -->
+    <a href="/admin/pending-document" class="admin-nav-item">📃 Duyệt tài liệu mới</a>
+    <!-- Kiểm duyệt nội dung bình luận -->
+    <a href="/admin/comments" class="admin-nav-item">💬 Quản lý bình luận</a>
+    <!-- Quay lại giao diện người dùng -->
+    <a href="/" class="admin-nav-item">🌐 Quay lại Website</a>
   </nav>
 </aside>

@@ -1,3 +1,7 @@
+<!-- [Nhiệm vụ: Nguyễn Công Thắng] -->
+<!-- Chức năng: Quản lý danh sách toàn bộ tài liệu -->
+<!-- Tiêu chí: Hệ thống CRUD (Sửa/Xóa tài liệu) dành cho Admin -->
+
 <%- include('../partials/header', { title: 'Quản lý tài liệu' }) %>
 
 <div class="admin-layout">
@@ -5,10 +9,11 @@
 
   <div class="admin-main">
     <div class="admin-header-row">
-      <h1 class="admin-title">📄 Quản lý tài liệu</h1>
-      <a href="/upload" class="btn btn-primary">+ Thêm tài liệu</a>
+      <h1 class="admin-title">📄 Danh sách tài liệu toàn hệ thống</h1>
+      <a href="/upload" class="btn btn-primary">+ Thêm tài liệu mới</a>
     </div>
 
+    <!-- Bảng hiển thị thông tin tài liệu chi tiết -->
     <table class="admin-table">
       <thead>
         <tr><th>#</th><th>Tiêu đề</th><th>Môn học</th><th>Người đăng</th><th>Lượt xem</th><th>Ngày đăng</th><th>Thao tác</th></tr>
@@ -17,14 +22,16 @@
         <% docs.forEach((doc, i) => { %>
         <tr>
           <td><%= i + 1 %></td>
+          <!-- Xem trước tài liệu -->
           <td><a href="/documents/<%= doc.id %>" target="_blank"><%= doc.title %></a></td>
           <td><span class="badge"><%= doc.subject || 'Khác' %></span></td>
           <td><%= doc.username || 'Ẩn danh' %></td>
           <td><%= doc.view_count %></td>
           <td><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></td>
+          <!-- Các nút hành động CRUD - [Nhiệm vụ: Nguyễn Công Thắng] -->
           <td class="action-btns">
             <a href="/admin/documents/edit/<%= doc.id %>" class="btn-sm btn-edit">✏️ Sửa</a>
-            <form action="/admin/documents/delete/<%= doc.id %>" method="POST" style="display:inline" onsubmit="return confirm('Xóa tài liệu này?')">
+            <form action="/admin/documents/delete/<%= doc.id %>" method="POST" style="display:inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tài liệu này vĩnh viễn không?')">
               <button type="submit" class="btn-sm btn-delete">🗑 Xóa</button>
             </form>
           </td>

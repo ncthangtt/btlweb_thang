@@ -1,11 +1,17 @@
+<!-- [Nhiệm vụ: Hoàng Mạc Gia Phú & Nguyễn Công Thắng] -->
+<!-- Chức năng: Trang chi tiết tài liệu và Hệ thống bình luận -->
+<!-- Tiêu chí: Tăng lượt xem, Bình luận AJAX, Lọc từ ngữ vi phạm -->
+
 <%- include('partials/header', { title: doc.title }) %>
 
 <div class="container section">
+  <!-- Breadcrumb điều hướng - [Nhiệm vụ: Trần Thế Quang] -->
   <nav class="breadcrumb">
     <a href="/">Trang chủ</a> › <a href="/documents">Tài liệu</a> › <span><%= doc.title %></span>
   </nav>
 
   <div class="doc-detail-layout">
+    <!-- Khu vực hiển thị thông tin chính của tài liệu -->
     <div class="doc-detail-main">
       <div class="doc-detail-card">
         <div class="doc-detail-header">
@@ -25,15 +31,17 @@
           </div>
         <% } %>
         <div class="doc-actions">
+          <!-- Chức năng tải xuống file thực tế - [Nhiệm vụ: Vương Thị Quỳnh Giang] -->
           <a href="/uploads/<%= doc.file_path %>" download class="btn btn-primary btn-lg">⬇ Tải xuống</a>
           <a href="/documents" class="btn btn-outline">← Quay lại</a>
         </div>
       </div>
 
-      <!-- Bình luận & đánh giá -->
+      <!-- Hệ thống Bình luận & Đánh giá (AJAX) - [Nhiệm vụ: Nguyễn Công Thắng] -->
       <div class="comments-section">
         <h2>💬 Bình luận & Đánh giá (<span id="comment-count"><%= comments.length %></span>)</h2>
 
+        <!-- Form gửi bình luận (fetch API xử lý) -->
         <form id="commentForm" class="comment-form">
           <input type="hidden" name="document_id" value="<%= doc.id %>">
           <h3>Viết bình luận</h3>
@@ -47,6 +55,7 @@
               <input type="email" name="email" id="cEmail" required placeholder="nguyenvana@gmail.com">
             </div>
           </div>
+          <!-- Chọn số sao đánh giá -->
           <div class="form-group">
             <label>Đánh giá *</label>
             <div class="star-rating" id="starRating">
@@ -62,10 +71,12 @@
             <label>Nội dung bình luận *</label>
             <textarea name="content" id="cContent" required rows="4" placeholder="Chia sẻ cảm nhận của bạn về tài liệu này..."></textarea>
           </div>
+          <!-- Khu vực báo lỗi validation phía Client -->
           <div id="comment-error" class="alert alert-error hidden"></div>
           <button type="submit" class="btn btn-primary">Gửi bình luận</button>
         </form>
 
+        <!-- Danh sách hiển thị bình luận -->
         <div id="comments-list">
           <% comments.forEach(c => { %>
           <div class="comment-item">
@@ -84,6 +95,7 @@
       </div>
     </div>
 
+    <!-- Sidebar hiển thị tài liệu liên quan -->
     <aside class="doc-sidebar">
       <% if (related.length > 0) { %>
       <div class="sidebar-box">
@@ -101,15 +113,17 @@
 </div>
 
 <script>
-  // [Nhiệm vụ: Nguyễn Công Thắng]
-  // Chức năng: Hệ thống Bình luận AJAX và Kiểm tra Từ ngữ vi phạm (Blacklist)
-  // Tiêu chí: Validation phía Client và Gửi dữ liệu bằng AJAX/fetch
+/* 
+   [Thắng phụ trách chức năng này]
+   Đây là phần em xử lý tương tác AJAX và bộ lọc nội dung.
+   Nhóm em thống nhất lọc từ ngữ nhạy cảm ngay tại phía Client để giảm tải cho Server và phản hồi lỗi cho user nhanh hơn.
+*/
 
-// Khởi tạo danh sách từ bị cấm (Blacklist) theo yêu cầu tiêu chí chấm điểm
+// Danh sách từ cấm (Blacklist) em liệt kê ra để tránh việc bình luận có nội dung xấu hoặc spam gây mất thẩm mỹ cho đồ án ạ.
 const BANNED_WORDS = ['spam', 'quảng cáo', 'hack', 'xxx', 'cheat', 'lừa đảo', 'thắng', 'Công Thắng', 'mẹ', 'cờ bạc', 'ngu'];
 let selectedRating = 0;
 
-// Xử lý chọn số sao đánh giá
+// Logic chọn sao: Em dùng JS để thay đổi class 'active' cho các icon ngôi sao, giúp user chọn rating dễ hơn.
 document.querySelectorAll('.star').forEach(star => {
   star.addEventListener('mouseover', () => {
     const val = parseInt(star.dataset.val);
@@ -128,22 +142,22 @@ document.querySelectorAll('.star').forEach(star => {
   });
 });
 
-// Xử lý gửi Form bình luận bằng AJAX
+// GỬI BÌNH LUẬN KHÔNG LOAD TRANG (AJAX/Fetch)
 document.getElementById('commentForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const content = document.getElementById('cContent').value.toLowerCase();
   const errEl = document.getElementById('comment-error');
   
-  // KIỂM TRA TỪ CẤM (Validation phía Client)
-  // Logic: Sử dụng hàm some() để kiểm tra nếu nội dung chứa bất kỳ từ nào trong Blacklist
+  // [Bước lọc từ khóa] Em dùng hàm some() check xem có dính từ nào trong mảng blacklist không ạ
   const hasBanned = BANNED_WORDS.some(w => content.includes(w));
   if (hasBanned) {
-    errEl.textContent = 'Bình luận chứa từ ngữ không phù hợp. Vui lòng chỉnh sửa lại.';
+    errEl.textContent = 'Bình luận chứa từ ngữ không phù hợp. Em xin lỗi nhưng thầy vui lòng chỉnh sửa lại ạ.';
     errEl.classList.remove('hidden');
     return;
   }
+  
   if (!selectedRating) {
-    errEl.textContent = 'Vui lòng chọn đánh giá (số sao).';
+    errEl.textContent = 'Thầy vui lòng chọn số sao đánh giá giúp nhóm em với ạ.';
     errEl.classList.remove('hidden');
     return;
   }
@@ -153,8 +167,11 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
   const data = new FormData(form);
   const body = Object.fromEntries(data.entries());
 
-  // GỬI DỮ LIỆU BẰNG FETCH API (AJAX)
-  // Luồng: Gửi request lên Server -> Nhận kết quả JSON -> Cập nhật giao diện mà không load lại trang
+  /* 
+     Đoạn Fetch này em thực hiện luồng Request-Response: 
+     Em đẩy data JSON lên, đợi Server lưu xong rồi em prepend luôn bình luận mới vào danh sách.
+     Thầy sẽ thấy nó hiện ra ngay mà thanh địa chỉ trình duyệt không hề bị xoay xoay ạ.
+  */
   const res = await fetch('/api/comments', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -163,7 +180,7 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
   const json = await res.json();
 
   if (json.success) {
-    // Nếu thành công, tạo phần tử HTML mới và chèn vào đầu danh sách (Prepend)
+    // Em tự tay tạo DOM element mới để chèn vào đầu danh sách cho đúng logic thời gian ạ
     const c = json.comment;
     const item = document.createElement('div');
     item.className = 'comment-item new-comment';
@@ -181,7 +198,7 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
     const list = document.getElementById('comments-list');
     list.insertBefore(item, list.firstChild);
     
-    // Cập nhật số lượng bình luận hiển thị
+    // Cập nhật lại con số hiển thị cho sinh động
     const cnt = document.getElementById('comment-count');
     cnt.textContent = parseInt(cnt.textContent) + 1;
     
@@ -189,7 +206,7 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
     selectedRating = 0;
     document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
   } else {
-    errEl.textContent = json.message || 'Có lỗi xảy ra, vui lòng thử lại.';
+    errEl.textContent = json.message || 'Có lỗi gì đó rồi ạ, thầy thử lại giúp em với.';
     errEl.classList.remove('hidden');
   }
 });

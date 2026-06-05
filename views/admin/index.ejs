@@ -1,36 +1,43 @@
+<!-- [Nhiệm vụ: Nguyễn Công Thắng] -->
+<!-- Chức năng: Dashboard Quản trị hệ thống -->
+<!-- Tiêu chí: Trang Quản trị và Thống kê dữ liệu tổng hợp -->
+
 <%- include('../partials/header', { title: 'Quản trị' }) %>
 
 <div class="admin-layout">
+  <!-- Sidebar điều hướng dành riêng cho Admin -->
   <%- include('../partials/admin-nav') %>
 
   <div class="admin-main">
     <h1 class="admin-title">📊 Tổng quan hệ thống</h1>
 
+    <!-- Khu vực hiển thị các con số thống kê quan trọng -->
     <div class="stats-grid">
       <div class="stat-box">
         <div class="stat-icon">👁</div>
         <div class="stat-value"><%= totalViews.toLocaleString() %></div>
-        <div class="stat-label">Tổng lượt xem</div>
+        <div class="stat-label">Tổng lượt xem tài liệu</div>
       </div>
       <div class="stat-box">
         <div class="stat-icon">📄</div>
         <div class="stat-value"><%= totalDocs %></div>
-        <div class="stat-label">Tài liệu</div>
+        <div class="stat-label">Số lượng tài liệu</div>
       </div>
       <div class="stat-box">
         <div class="stat-icon">👥</div>
         <div class="stat-value"><%= totalUsers %></div>
-        <div class="stat-label">Người dùng</div>
+        <div class="stat-label">Tổng số người dùng</div>
       </div>
       <div class="stat-box">
         <div class="stat-icon">💬</div>
         <div class="stat-value"><%= totalComments %></div>
-        <div class="stat-label">Bình luận</div>
+        <div class="stat-label">Tổng số bình luận</div>
       </div>
     </div>
 
+    <!-- Danh sách tài liệu vừa được đăng tải - [Nhiệm vụ: Nguyễn Công Thắng] -->
     <div class="admin-section">
-      <h2>📋 Tài liệu mới nhất</h2>
+      <h2>📋 Tài liệu mới đăng gần đây</h2>
       <table class="admin-table">
         <thead>
           <tr><th>Tiêu đề</th><th>Môn học</th><th>Lượt xem</th><th>Ngày đăng</th><th>Thao tác</th></tr>
@@ -43,7 +50,7 @@
             <td><%= doc.view_count %></td>
             <td><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></td>
             <td>
-              <a href="/admin/documents/edit/<%= doc.id %>" class="btn-sm btn-edit">Sửa</a>
+              <a href="/admin/documents/edit/<%= doc.id %>" class="btn-sm btn-edit">✏️ Sửa</a>
             </td>
           </tr>
           <% }) %>

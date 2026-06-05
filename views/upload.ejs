@@ -1,3 +1,7 @@
+<!-- [Nhiệm vụ: Vương Thị Quỳnh Giang] -->
+<!-- Chức năng: Trang đăng tải tài liệu mới -->
+<!-- Tiêu chí: Sử dụng Multer upload file và Giao diện kéo thả (Drag-drop) -->
+
 <%- include('partials/header', { title: 'Đăng tải tài liệu' }) %>
 
 <div class="page-banner">
@@ -9,6 +13,7 @@
 
 <div class="container section">
   <div class="form-container">
+    <!-- Hiển thị thông báo trạng thái -->
     <% if (error) { %>
       <div class="alert alert-error"><%= error %></div>
     <% } %>
@@ -16,6 +21,7 @@
       <div class="alert alert-success"><%= success %></div>
     <% } %>
 
+    <!-- Form upload file yêu cầu thuộc tính enctype="multipart/form-data" -->
     <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-form">
       <div class="form-group">
         <label for="title">Tiêu đề tài liệu *</label>
@@ -39,6 +45,8 @@
         <label for="description">Mô tả</label>
         <textarea id="description" name="description" rows="4" placeholder="Mô tả nội dung tài liệu..."></textarea>
       </div>
+      
+      <!-- Khu vực kéo thả file (Drag and Drop Area) - [Nhiệm vụ: Vương Thị Quỳnh Giang] -->
       <div class="form-group">
         <label for="file">File tài liệu * <small>(PDF, DOC, DOCX, PPT, PPTX — tối đa 20MB)</small></label>
         <div class="file-upload-area" id="fileArea">
@@ -55,6 +63,9 @@
 </div>
 
 <script>
+/**
+ * Logic hiển thị tên file ngay khi chọn - [Nhiệm vụ: Vương Thị Quỳnh Giang]
+ */
 document.getElementById('file').addEventListener('change', function() {
   const name = this.files[0] ? this.files[0].name : 'Kéo thả hoặc nhấn để chọn file';
   document.getElementById('fileName').textContent = name;

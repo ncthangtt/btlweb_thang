@@ -1,3 +1,7 @@
+<!-- [Nhiệm vụ: Trần Thế Quang & Hoàng Mạc Gia Phú] -->
+<!-- Chức năng: Trang danh sách tài liệu -->
+<!-- Tiêu chí: Lọc tài liệu theo môn học và Tìm kiếm theo tên -->
+
 <%- include('partials/header', { title: 'Danh sách tài liệu' }) %>
 
 <div class="page-banner">
@@ -8,6 +12,7 @@
 </div>
 
 <div class="container section">
+  <!-- Thanh tìm kiếm và lọc môn học - [Nhiệm vụ: Hoàng Mạc Gia Phú] -->
   <div class="search-filter-bar">
     <form action="/documents" method="GET" class="search-form">
       <div class="search-row">
@@ -15,10 +20,10 @@
         <select name="subject" class="subject-select">
           <option value="">Tất cả môn học</option>
           <% subjects.forEach(subjectName => { %>
-  <option value="<%= subjectName %>" <%= selectedSubject === subjectName ? 'selected' : '' %>>
-    <%= subjectName %>
-  </option>
-<% }) %>
+            <option value="<%= subjectName %>" <%= selectedSubject === subjectName ? 'selected' : '' %>>
+              <%= subjectName %>
+            </option>
+          <% }) %>
         </select>
         <button type="submit" class="btn btn-primary">Tìm kiếm</button>
         <% if (q || selectedSubject) { %>
@@ -28,6 +33,7 @@
     </form>
   </div>
 
+  <!-- Thông tin kết quả tìm kiếm -->
   <% if (q || selectedSubject) { %>
     <p class="result-info">
       Tìm thấy <strong><%= docs.length %></strong> tài liệu
@@ -36,6 +42,7 @@
     </p>
   <% } %>
 
+  <!-- Hiển thị danh sách tài liệu hoặc trạng thái trống -->
   <% if (docs.length === 0) { %>
     <div class="empty-state">
       <div class="empty-icon">📭</div>
@@ -47,6 +54,7 @@
     <div class="doc-grid">
       <% docs.forEach(doc => { %>
       <a href="/documents/<%= doc.id %>" class="doc-card">
+        <!-- Icon môn học động - [Nhiệm vụ: Trần Thế Quang] -->
         <img class="doc-icon" src="<%= doc.subject==='Lập trình'?'/image/it.png':doc.subject==='Toán cao cấp'?'/image/math.png':doc.subject==='Lý đại cương'?'/image/physics.png':doc.subject==='Hóa đại cương'?'/image/science.png':doc.subject==='Triết học'?'/image/philosophy.png':'/image/file.png' %>" alt="images">
         <div class="doc-info">
           <span class="doc-subject"><%= doc.subject || 'Khác' %></span>

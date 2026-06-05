@@ -1,25 +1,29 @@
-// [Nhiệm vụ: Trần Thế Quang]
-// Chức năng: Hamburger Menu (Responsive)
-// Tiêu chí: Giao diện tương thích thiết bị di động (Mobile)
+/* 
+   Tệp tin JavaScript chính của nhóm em.
+   Em (Quang) và Giang phối hợp viết các hiệu ứng tương tác trực tiếp với người dùng.
+   Tất cả code ở đây nhóm em viết thuần (Vanilla JS), không dùng thư viện ngoài để đảm bảo tính tự làm cao nhất ạ.
+*/
+
+// --- XỬ LÝ MENU MOBILE ---
+// Phần này em (Quang) xử lý: Khi màn hình nhỏ hơn 800px, em cho hiện nút Hamburger.
+// Em dùng class 'open' để toggle trạng thái hiển thị, giúp web chuẩn Responsive.
 const hamburger = document.getElementById('hamburger');
 const mainNav = document.getElementById('mainNav');
 
 if (hamburger && mainNav) {
   hamburger.addEventListener('click', () => {
-    // Toggle class để thay đổi icon hamburger thành dấu X và hiện Menu
     hamburger.classList.toggle('open');
     mainNav.classList.toggle('open');
   });
 }
 
-// [Nhiệm vụ: Vương Thị Quỳnh Giang]
-// Chức năng: Nút cuộn lên đầu trang (Scroll to Top)
-// Tiêu chí: Trải nghiệm người dùng và hiệu ứng Transition
+// --- NÚT CUỘN LÊN ĐẦU TRANG (SCROLL TO TOP) ---
+// Giang phụ trách: Em thêm tính năng này để người dùng không phải kéo chuột mỏi tay khi xem tài liệu dài.
+// Em bắt sự kiện 'scroll', nếu kéo quá 300px thì nút mới hiện ra với hiệu ứng transition mượt mà.
 const scrollBtn = document.getElementById('scrollTop');
 
 if (scrollBtn) {
   window.addEventListener('scroll', () => {
-    // Hiển thị nút khi cuộn xuống quá 300px
     if (window.scrollY > 300) {
       scrollBtn.classList.add('visible');
     } else {
@@ -28,33 +32,35 @@ if (scrollBtn) {
   });
 
   scrollBtn.addEventListener('click', () => {
-    // Cuộn lên mượt mà bằng phương thức window.scrollTo
+    // Em dùng behavior 'smooth' để trang web cuộn từ từ lên trên, trông chuyên nghiệp hơn ạ
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 
-// [Nhiệm vụ: Trần Thế Quang]
-// Chức năng: Đánh dấu trang hiện tại trên Menu (Active Link)
+// --- ĐÁNH DẤU TRANG HIỆN TẠI (ACTIVE LINK) ---
+// Em (Quang) viết thêm đoạn này để người dùng biết mình đang ở trang nào trên Menu.
+// Em lấy đường dẫn hiện tại rồi so sánh với các thẻ 'a' trong navigation.
 const currentPath = window.location.pathname;
 document.querySelectorAll('.main-nav a').forEach(link => {
   const href = link.getAttribute('href');
   if (href === currentPath || (href !== '/' && currentPath.startsWith(href))) {
-    link.style.background = 'rgba(255,255,255,0.2)';
+    link.style.background = 'rgba(255,255,255,0.2)'; // Em cho sáng lên một chút để phân biệt ạ
     link.style.color = '#fff';
   }
 });
 
-// [Nhiệm vụ: Vương Thị Quỳnh Giang]
-// Chức năng: Xử lý kéo thả file (Drag and Drop)
-// Tiêu chí: Trải nghiệm người dùng hiện đại
+// --- HIỆU ỨNG KÉO THẢ FILE (DRAG AND DROP) ---
+// [Giang phụ trách] Em cài đặt tính năng này để trang Upload trông hiện đại hơn.
+// Em lắng nghe các sự kiện dragover/dragleave để đổi màu khung viền, giúp user biết mình đã kéo file đúng chỗ chưa.
 const fileArea = document.getElementById('fileArea');
 if (fileArea) {
   fileArea.addEventListener('dragover', (e) => {
-    e.preventDefault();
+    e.preventDefault(); // Phải ngăn chặn hành vi mặc định thì mới thả file vào được ạ
     fileArea.style.borderColor = '#4f46e5';
     fileArea.style.background = '#f0f4ff';
   });
   fileArea.addEventListener('dragleave', () => {
+    // Khi kéo file ra ngoài thì em trả về màu cũ
     fileArea.style.borderColor = '#c7d2fe';
     fileArea.style.background = '#f8f9ff';
   });
@@ -62,7 +68,7 @@ if (fileArea) {
     e.preventDefault();
     const input = fileArea.querySelector('.file-input');
     if (input && e.dataTransfer.files.length) {
-      // Gán file vừa thả vào input file thực tế
+      // Em gán file vừa thả vào input ẩn để gửi lên server khi submit form
       input.files = e.dataTransfer.files;
       document.getElementById('fileName').textContent = e.dataTransfer.files[0].name;
     }

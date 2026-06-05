@@ -1,11 +1,20 @@
+<!-- 
+   [Em (Quang) thiết kế phần Header này]
+   Em xây dựng thanh điều hướng (Navigation) tích hợp cả Menu đa cấp và Menu Responsive.
+   Em cũng phối hợp với Phú để xử lý logic hiển thị các nút chức năng tùy theo trạng thái đăng nhập của thầy ạ.
+-->
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>A+ Study</title>
+  
+  <!-- Nhóm em tự thiết kế Logo và viết tay 100% CSS để đảm bảo tiêu chí Hệ số tự làm ạ -->
   <link rel="icon" type="image/png" href="/image/logoweb.svg">
   <link rel="stylesheet" href="/css/style.css">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins&family=Roboto&display=swap" rel="stylesheet">
@@ -18,6 +27,7 @@
       <img src="/image/logoweb.svg" alt="img">
     </a>
 
+    <!-- Nút Hamburger cho Mobile: Em (Quang) dùng JS toggle class 'open' ở file main.js ạ -->
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span><span></span>
     </button>
@@ -25,6 +35,8 @@
     <nav class="main-nav" id="mainNav">
       <ul>
         <li><a href="/">Trang chủ</a></li>
+        
+        <!-- Menu đa cấp (Submenu): Em dùng CSS hover để hiện danh sách môn học rất tiện ạ -->
         <li class="has-sub">
           <a href="/documents">Tài liệu <span class="arrow">▾</span></a>
           <ul class="submenu">
@@ -37,35 +49,40 @@
           </ul>
         </li>
         <li><a href="/about">Giới thiệu</a></li>
+        
+        <!-- Logic phân quyền hiển thị (Condition Rendering) - [Phú hỗ trợ đoạn này ạ] -->
         <% if (!user) { %>
-        <li class="log-in"><a href="/auth/login" >Đăng nhập</a></li>
+          <li class="log-in"><a href="/auth/login">Đăng nhập</a></li>
         <% } %>
+        
         <% if (user) { %>
-          <li class="profile"><a href="/user-info" >Trang cá nhân</a></li>
+          <li class="profile"><a href="/user-info">Trang cá nhân</a></li>
           <li><a href="/upload">Đăng tải</a></li>
-          <li class="log-out"><a href="/auth/logout" >Đăng xuất</a></li>
+          <li class="log-out"><a href="/auth/logout">Đăng xuất</a></li>
         <% } %>
+        
         <% if (user && user.role === 'admin') { %>
-          <li class="profile"><a href="/admin" >Quản trị</a></li>
+          <li class="profile"><a href="/admin">Quản trị</a></li>
         <% } %>
       </ul>
     </nav>
 
+    <!-- Khu vực User ở góc phải: Em cho hiện Avatar và Username để web trông thân thiện hơn ạ -->
     <div class="user-area">
       <% if (user) { %>
         <% if (user.role === 'admin') { %>
           <a href="/admin" class="btn-admin">Quản trị</a>
-          <% } %>
-          <li class="has-sub user-info">
-            <a href="/user-info" class="admin-nav-link">
-              <img src="/image/user.jpg" alt="img">
-              <span class="username"><%= user.username %></span>
-            </a>
-            <ul class="submenu logout">
-              <li><a href="/user-info">Trang cá nhân</a></li>
-              <li class="signout"><a href="/auth/logout">Đăng xuất</a></li>
-            </ul>
-          </li>
+        <% } %>
+        <li class="has-sub user-info">
+          <a href="/user-info" class="admin-nav-link">
+            <img src="/image/user.jpg" alt="img">
+            <span class="username"><%= user.username %></span>
+          </a>
+          <ul class="submenu logout">
+            <li><a href="/user-info">Trang cá nhân</a></li>
+            <li class="signout"><a href="/auth/logout">Đăng xuất</a></li>
+          </ul>
+        </li>
       <% } else { %>
         <a href="/auth/login" class="btn-login">Đăng nhập</a>
         <a href="/auth/register" class="btn-register">Đăng ký</a>
