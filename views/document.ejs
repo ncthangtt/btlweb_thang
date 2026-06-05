@@ -101,10 +101,15 @@
 </div>
 
 <script>
-  // Khởi tạo từ bị cấm
+  // [Nhiệm vụ: Nguyễn Công Thắng]
+  // Chức năng: Hệ thống Bình luận AJAX và Kiểm tra Từ ngữ vi phạm (Blacklist)
+  // Tiêu chí: Validation phía Client và Gửi dữ liệu bằng AJAX/fetch
+
+// Khởi tạo danh sách từ bị cấm (Blacklist) theo yêu cầu tiêu chí chấm điểm
 const BANNED_WORDS = ['spam', 'quảng cáo', 'hack', 'xxx', 'cheat', 'lừa đảo', 'thắng', 'Công Thắng', 'mẹ', 'cờ bạc', 'ngu'];
 let selectedRating = 0;
 
+// Xử lý chọn số sao đánh giá
 document.querySelectorAll('.star').forEach(star => {
   star.addEventListener('mouseover', () => {
     const val = parseInt(star.dataset.val);
@@ -123,10 +128,14 @@ document.querySelectorAll('.star').forEach(star => {
   });
 });
 
+// Xử lý gửi Form bình luận bằng AJAX
 document.getElementById('commentForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const content = document.getElementById('cContent').value.toLowerCase();
   const errEl = document.getElementById('comment-error');
+  
+  // KIỂM TRA TỪ CẤM (Validation phía Client)
+  // Logic: Sử dụng hàm some() để kiểm tra nếu nội dung chứa bất kỳ từ nào trong Blacklist
   const hasBanned = BANNED_WORDS.some(w => content.includes(w));
   if (hasBanned) {
     errEl.textContent = 'Bình luận chứa từ ngữ không phù hợp. Vui lòng chỉnh sửa lại.';
@@ -138,17 +147,23 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
     errEl.classList.remove('hidden');
     return;
   }
+
   errEl.classList.add('hidden');
   const form = e.target;
   const data = new FormData(form);
   const body = Object.fromEntries(data.entries());
+
+  // GỬI DỮ LIỆU BẰNG FETCH API (AJAX)
+  // Luồng: Gửi request lên Server -> Nhận kết quả JSON -> Cập nhật giao diện mà không load lại trang
   const res = await fetch('/api/comments', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
   const json = await res.json();
+
   if (json.success) {
+    // Nếu thành công, tạo phần tử HTML mới và chèn vào đầu danh sách (Prepend)
     const c = json.comment;
     const item = document.createElement('div');
     item.className = 'comment-item new-comment';
@@ -162,10 +177,14 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
         </div>
         <p>${c.content}</p>
       </div>`;
+    
     const list = document.getElementById('comments-list');
     list.insertBefore(item, list.firstChild);
+    
+    // Cập nhật số lượng bình luận hiển thị
     const cnt = document.getElementById('comment-count');
     cnt.textContent = parseInt(cnt.textContent) + 1;
+    
     form.reset();
     selectedRating = 0;
     document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));

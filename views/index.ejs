@@ -104,17 +104,27 @@
 </div>
 
 <script>
-// Popup logic
-const popupDelay = 60000;
+// [Nhiệm vụ: Vương Thị Quỳnh Giang]
+// Chức năng: Popup quảng cáo xuất hiện sau một khoảng thời gian
+// Tiêu chí: Xử lý Cookie/LocalStorage để lưu trạng thái ẩn Popup
+const popupDelay = 60000; // Delay 1 phút (60000ms) theo yêu cầu tiêu chí chấm điểm
+
+// Kiểm tra xem người dùng đã từng đóng popup chưa bằng LocalStorage
 if (!localStorage.getItem('popup_closed')) {
   setTimeout(() => {
+    // Nếu chưa đóng, hiển thị popup sau 1 phút
     document.getElementById('popup-overlay').classList.remove('hidden');
   }, popupDelay);
 }
+
+// Xử lý sự kiện đóng Popup khi click nút X
 document.getElementById('popup-close').addEventListener('click', () => {
   document.getElementById('popup-overlay').classList.add('hidden');
+  // Lưu trạng thái đã đóng vào LocalStorage để không hiện lại ở lần truy cập sau
   localStorage.setItem('popup_closed', '1');
 });
+
+// Đóng Popup khi click ra ngoài vùng box
 document.getElementById('popup-overlay').addEventListener('click', (e) => {
   if (e.target === document.getElementById('popup-overlay')) {
     document.getElementById('popup-overlay').classList.add('hidden');
