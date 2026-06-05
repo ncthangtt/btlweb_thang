@@ -47,7 +47,7 @@
     <div class="doc-grid">
       <% docs.forEach(doc => { %>
       <a href="/documents/<%= doc.id %>" class="doc-card">
-        <img src="<%= doc.subject==='Lập trình'?'/image/it.png':doc.subject==='Toán cao cấp'?'/image/math.png':doc.subject==='Lý đại cương'?'/image/physics.png':doc.subject==='Hóa đại cương'?'/image/science.png':doc.subject==='Triết học'?'/image/philosophy.png':'/image/file.png' %>" alt="images">
+        <img class="doc-icon" src="<%= doc.subject==='Lập trình'?'/image/it.png':doc.subject==='Toán cao cấp'?'/image/math.png':doc.subject==='Lý đại cương'?'/image/physics.png':doc.subject==='Hóa đại cương'?'/image/science.png':doc.subject==='Triết học'?'/image/philosophy.png':'/image/file.png' %>" alt="images">
         <div class="doc-info">
           <span class="doc-subject"><%= doc.subject || 'Khác' %></span>
           <h3 class="doc-title"><%= doc.title %></h3>

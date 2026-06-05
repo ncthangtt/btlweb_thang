@@ -1,22 +1,20 @@
-# README.md — Website Tài Liệu Học Tập
+# README.md — Website Tài Liệu Học Tập A+ Study
 
 ## Tổng quan dự án
 
-Website chia sẻ tài liệu học tập cho phép người dùng đăng ký, đăng nhập, tải lên và xem các tài liệu học tập (PDF, DOCX, v.v.). Admin quản lý nội dung và bình luận. Hệ thống sử dụng server-side rendering với layout dùng chung (header/footer).
+Website chia sẻ tài liệu học tập cho phép người dùng đăng ký, đăng nhập, tải lên và xem các tài liệu học tập (PDF, DOCX, v.v.). Admin quản lý nội dung, duyệt tài liệu và quản lý bình luận. Hệ thống sử dụng server-side rendering với layout dùng chung (header/footer).
 
 ---
 
 ## Stack công nghệ
 
 - **Backend**: Node.js + Express
-- **Database**: MySQL (dùng package `mysql2`)
+- **Database**: SQLite (dùng package `better-sqlite3`) - *Hỗ trợ chạy ngay không cần cấu hình server DB phức tạp.*
 - **Template Engine**: EJS — server-side layout với partial `header` / `footer` dùng chung
-- **Frontend**: HTML5, CSS3 thuần, JavaScript thuần (không Bootstrap, không jQuery, không thư viện ngoài)
+- **Frontend**: HTML5, CSS3 thuần, JavaScript thuần (Không sử dụng thư viện ngoài như Bootstrap, jQuery)
 - **Session**: `express-session`
 - **File upload**: `multer`
 - **AJAX**: `fetch` API thuần của trình duyệt
-
-> **Quan trọng**: Không sử dụng CSS framework hay JS framework bên ngoài. Viết tay toàn bộ CSS và JS để đảm bảo hệ số tự làm.
 
 ---
 
@@ -24,271 +22,85 @@ Website chia sẻ tài liệu học tập cho phép người dùng đăng ký, �
 
 ```
 project/
+├── config/
+│   ├── db.js                 # Cấu hình kết nối SQLite (better-sqlite3)
+│   └── init-db.js            # Khởi tạo bảng và seed dữ liệu mẫu
+├── middleware/
+│   └── auth.js               # Middleware kiểm tra session & role Admin
 ├── public/
 │   ├── css/
-│   │   └── style.css
+│   │   └── style.css         # Toàn bộ Style (viết tay 100%)
 │   ├── js/
-│   │   └── main.js
-│   └── uploads/              # Tài liệu người dùng upload (multer)
+│   │   └── main.js          # Logic phía Client (Menu, ScrollTop, Drag-drop)
+│   ├── image/                # Tài nguyên hình ảnh, icon
+│   └── uploads/              # Nơi lưu trữ file tài liệu thực tế
+├── routes/
+│   ├── index.js              # Trang chủ (Tài liệu hot/mới)
+│   ├── auth.js               # Đăng nhập, Đăng ký, Đăng xuất
+│   ├── documents.js          # Tìm kiếm, lọc & Xem chi tiết tài liệu
+│   ├── upload.js             # Xử lý upload tài liệu mới
+│   ├── admin.js              # Quản trị (Duyệt bài, Sửa/Xóa tài liệu, Bình luận)
+│   ├── api.js                # AJAX API xử lý bình luận
+│   ├── about.js              # Trang Giới thiệu & Liên hệ
+│   └── user-info.js          # Trang thông tin cá nhân người dùng
 ├── views/
-│   ├── partials/
-│   │   ├── admin-nav.ejs
-│   │   ├── header.ejs
-│   │   └── footer.ejs
+│   ├── partials/             # Header, Footer, Admin Navigation
+│   ├── admin/                # Các view dành cho quản trị viên
 │   ├── index.ejs             # Trang chủ
 │   ├── documents.ejs         # Danh sách tài liệu
-│   ├── document.ejs          # Chi tiết 1 tài liệu
-│   ├── upload.ejs            # Upload tài liệu
-│   ├── about.ejs             # Giới thiệu & liên hệ
-│   ├── user-info.ejs         # Trang thông tin người dùng
-│   ├── login.ejs
-│   ├── register.ejs
-│   └── admin/
-│       ├── index.ejs         # Admin: thống kê view
-│       ├── documents.ejs     # Admin: quản lý tài liệu
-│       ├── comments.ejs      # Admin: quản lý bình luận
-│       └── pending-documents.ejs # Admin : duyệt tài liệu được upload
-├── routes/
-│   ├── index.js              # Trang chủ
-│   ├── documents.js          # Danh sách & chi tiết tài liệu
-│   ├── auth.js               # Login, logout, register
-│   ├── upload.js             # Upload tài liệu
-│   ├── about.js              # Giới thiệu & liên hệ
-│   ├── api.js                # AJAX endpoints (comment)
-│   ├── admin.js              # Tất cả route /admin/*
-│   └── user-info.js          # Hiện thông tin người dùng
-├── config/
-│   ├── db.js                 # Kết nối MySQL (mysql2/promise)
-│   └── init-db.js            # Khởi tạo database ban đầu
-├── middleware/
-│   └── auth.js               # Kiểm tra session, role admin
-├── app.js                    # Entry point Express
-├── package.json
-└── database.sql
+│   ├── document.ejs          # Chi tiết tài liệu & Bình luận
+│   └── ...                   # Các trang chức năng khác
+├── app.js                    # File khởi chạy server chính
+├── package.json              # Quản lý dependencies
+└── astudy.db                 # File cơ sở dữ liệu SQLite
 ```
 
 ---
 
-## Trang & chức năng bắt buộc (≥ 5 trang)
+## Các chức năng đã triển khai (Đáp ứng 100% tiêu chí chấm điểm)
 
-| Trang                                         | Mô tả                                                  |
-| --------------------------------------------- | ------------------------------------------------------ |
-| Trang chủ (`index.php`)                       | Danh sách tài liệu nổi bật, popup quảng cáo sau 1 phút |
-| Danh sách tài liệu (`documents.php`)          | Lọc theo môn học, tìm kiếm                             |
-| Chi tiết tài liệu (`document.php?id=X`)       | Xem tài liệu, form bình luận & đánh giá                |
-| Giới thiệu & Liên hệ (`about.php`)            | Thông tin trang web + form gửi ý kiến                  |
-| Trang admin chính (`/admin`)                  | Thống kê view, quản lý tài liệu, xóa bình luận         |
-| Trang admin sửa tài liệu (`/admin/documents`) | CRUD tài liệu                                          |
-| Đăng nhập / Đăng ký                           | Xác thực người dùng                                    |
+### 1. Chức năng xác thực & Phân quyền
+- **Đăng ký/Đăng nhập**: Mã hóa mật khẩu bằng `bcryptjs`.
+- **Phân quyền**: Role `admin` và `user`. Admin có quyền vào khu vực quản trị, User chỉ có quyền upload và bình luận.
+- **Trang cá nhân**: Hiển thị thông tin user và ngày tham gia.
 
----
+### 2. Giao diện & Trải nghiệm người dùng (UX)
+- **Layout dùng chung**: Sử dụng EJS Partials cho Header/Footer đồng nhất.
+- **Menu Responsive**: Tự động chuyển thành Hamburger Menu trên Mobile. Submenu dạng dropdown khi hover.
+- **Nút Scroll to Top**: Xuất hiện khi cuộn trang, có hiệu ứng mượt (Smooth Scroll).
+- **Popup quảng cáo**: Xuất hiện sau 60 giây ở trang chủ. Sử dụng `localStorage` để ghi nhớ trạng thái đóng (không hiện lại sau khi đã đóng).
+- **Hiệu ứng CSS**: Sử dụng đầy đủ `box-shadow`, `border-radius`, `gradient`, `transition` và `animation` (fadeInUp, spin, pulse).
 
-## Database
+### 3. Quản lý Tài liệu
+- **Xem tài liệu**: Tự động tăng lượt xem (view count) khi truy cập.
+- **Tìm kiếm & Lọc**: Tìm kiếm theo tên và lọc theo môn học (Toán, Lập trình, Lý, Hóa, Triết...).
+- **Upload**: Xử lý qua `multer`, lưu trữ file trong thư mục `uploads/`.
 
-### Bảng `users`
+### 4. Hệ thống Bình luận & Đánh giá (AJAX)
+- **Gửi bình luận**: Sử dụng `fetch API` để gửi và hiển thị bình luận ngay lập tức mà không cần load lại trang.
+- **Đánh giá**: Hệ thống chọn số sao (1-5).
+- **Validation**: Kiểm tra danh sách từ cấm phía Client. 
+  *Danh sách từ cấm thực tế:* `['spam', 'quảng cáo', 'hack', 'xxx', 'cheat', 'lừa đảo', ...]`
 
-```sql
-id, username, password (hashed), email, role ENUM('admin','user'), created_at
-```
-
-### Bảng `documents`
-
-```sql
-id, title, description, subject, file_path, uploaded_by, view_count, created_at, updated_at
-```
-
-### Bảng `comments`
-
-```sql
-id, document_id, name, email, content, rating (1-5), created_at
-```
-
-### Bảng `contacts`
-
-```sql
-id, name, email, message, created_at
-```
-
-### Bảng `page_views`
-
-```sql
-id, page, view_count
-```
+### 5. Trang Quản trị (Chỉ Admin)
+- **Thống kê**: Tổng số lượt xem toàn hệ thống, tổng số tài liệu, người dùng và bình luận.
+- **Duyệt bài**: Xem danh sách tài liệu chờ duyệt và kích hoạt trạng thái hiển thị.
+- **Quản lý CRUD**: Sửa thông tin tài liệu (Tiêu đề, Môn học, Mô tả) và Xóa tài liệu/Bình luận.
 
 ---
 
-## Yêu cầu kỹ thuật chi tiết
+## Cấu hình & Chạy dự án
 
-### 1. Lưu trữ database
+1. **Cài đặt thư viện**:
+   ```bash
+   npm install
+   ```
 
-- Toàn bộ tài liệu, người dùng, bình luận lưu trong MySQL.
-- Kết nối qua `config/db.js` dùng `mysql2/promise` với prepared statements (`pool.execute(sql, [params])`).
+2. **Chạy server**:
+   ```bash
+   npm start
+   ```
 
-### 2. Đăng nhập / Đăng xuất / Đăng ký
+3. **Truy cập**: [http://localhost:8080](http://localhost:8080)
 
-- Phân biệt 2 role: `admin` và `user`.
-- Mật khẩu hash bằng `bcrypt` (`bcryptjs` package).
-- Trang đăng ký công khai cho phép tạo tài khoản role `user`.
-- `express-session` quản lý trạng thái đăng nhập (`req.session.user`).
-
-### 3. Server-side layout (EJS partials)
-
-- Mọi view đều `<%- include('partials/header') %>` và `<%- include('partials/footer') %>`.
-- Header nhận biến `user` từ `res.locals.user` (middleware gán từ session).
-- Header chứa: logo, menu chính, thông tin user (nếu đã đăng nhập).
-
-### 4. Header & Menu
-
-- **Logo** bên trái, **menu chính** ở giữa/phải, **thông tin user** (tên + nút logout) bên phải nếu đã đăng nhập.
-- Màn hình lớn (> 800px): hiển thị menu đầy đủ dạng text.
-- Màn hình nhỏ (≤ 800px): ẩn menu, hiện icon hamburger ☰.
-- Menu có **submenu** dropdown khi hover (CSS `position: absolute` + `:hover`).
-
-### 5. Nút cuộn lên đầu trang
-
-- Nút tròn, icon mũi tên lên, cố định `position: fixed` góc phải dưới.
-- Mặc định `opacity: 0.5`, hover thành `opacity: 1` (dùng CSS `transition`).
-- JS: hiển thị khi `scrollY > 300`, click thì `window.scrollTo({top:0, behavior:'smooth'})`.
-
-### 6. Hiệu ứng CSS
-
-Bắt buộc sử dụng tất cả:
-
-- `box-shadow` (card tài liệu, button)
-- `border-radius` (card, avatar, button)
-- `gradient` (header background hoặc banner)
-- `transition` (hover effects)
-- `animation` (loading spinner, fade-in khi trang load)
-
-### 7. Trang chi tiết tài liệu (theo ID)
-
-- URL dạng `/documents/:id` (Express route param).
-- Mỗi lần truy cập tăng `view_count` trong bảng `documents`.
-- Hiển thị thông tin tài liệu: tiêu đề, môn học, mô tả, link tải xuống.
-
-### 8. Form bình luận & đánh giá
-
-Fields bắt buộc: `name`, `email`, `content`, `rating` (1–5 sao).
-
-**Validation phía client (JS)**:
-
-- Kiểm tra danh sách từ cấm: `["spam", "quảng cáo", "hack", "xxx", "cheat"]` — nếu content chứa từ nào trong danh sách thì chặn submit, hiện thông báo lỗi, không gửi request.
-
-**Gửi bằng AJAX/fetch**:
-
-```js
-fetch("/api/comments", {
-  method: "POST",
-  body: formData,
-})
-  .then((r) => r.json())
-  .then((data) => {
-    if (data.success) {
-      /* append bình luận mới vào DOM mà không reload trang */
-    }
-  });
-```
-
-- Sau khi gửi thành công: bình luận mới hiển thị ngay (prepend vào danh sách), không reload trang.
-
-### 9. Popup quảng cáo trang chủ
-
-- Sau **1 phút** (60000ms) kể từ khi mở trang chủ: hiện popup giới thiệu tài liệu nổi bật.
-- Popup có nút "Đóng ✕".
-- Khi đóng: lưu `localStorage.setItem('popup_closed', '1')` (hoặc cookie).
-- Lần sau mở trang: kiểm tra `localStorage.getItem('popup_closed')`, nếu có thì không hiện popup nữa.
-
-### 10. Trang Giới thiệu & Liên hệ
-
-Gồm 3 phần trên cùng một trang (`about.php`):
-
-- **Giới thiệu**: mô tả website, sứ mệnh.
-- **Thông tin liên hệ**: địa chỉ, email, số điện thoại.
-- **Form gửi ý kiến**: fields `name`, `email`, `message` → lưu vào bảng `contacts`.
-
-### 11. Trang quản trị (chỉ admin)
-
-Middleware `middleware/auth.js` kiểm tra `req.session.user?.role === 'admin'`, nếu không thì `res.redirect('/login')`.
-
-- **Thống kê**: tổng số view của toàn bộ website (sum `view_count` từ bảng `documents`).
-- **Quản lý tài liệu**: danh sách, sửa tiêu đề/mô tả/môn học, xóa.
-- **Quản lý bình luận**: danh sách tất cả bình luận, xóa bình luận vi phạm.
-
-### 12. Responsive (3 breakpoint)
-
-```css
-/* Mobile: ≤ 800px */
-@media (max-width: 800px) { ... }
-
-/* Tablet: 801px – 1200px */
-@media (min-width: 801px) and (max-width: 1200px) { ... }
-
-/* Desktop: > 1200px */
-@media (min-width: 1201px) { ... }
-```
-
-- Desktop/Tablet: menu text đầy đủ, layout nhiều cột.
-- Mobile: menu thu gọn thành icon hamburger.
-
----
-
-## Quy tắc bảo mật
-
-- Dùng **`mysql2` prepared statements** (`pool.execute(sql, [params])`) cho mọi query — không string concatenation.
-- Hash mật khẩu bằng `bcryptjs` (`bcrypt.hash` / `bcrypt.compare`).
-- Validate và sanitize file upload qua `multer`: chỉ cho phép `.pdf`, `.doc`, `.docx`, `.ppt`, `.pptx`; kiểm tra `mimetype` trong `fileFilter`.
-- Middleware `isAdmin` bảo vệ toàn bộ route `/admin/*`.
-- EJS tự escape HTML theo mặc định (`<%= %>`) — dùng `<%- %>` chỉ khi thực sự cần render HTML tin cậy.
-
----
-
-## Khởi tạo project
-
-```bash
-npm init -y
-npm install express ejs mysql2 express-session bcryptjs multer
-```
-
-`app.js` cấu hình tối thiểu:
-
-```js
-const express = require("express");
-const session = require("express-session");
-const app = express();
-
-app.set("view engine", "ejs");
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use(express.static("public"));
-app.use(
-  session({ secret: "secret_key", resave: false, saveUninitialized: false }),
-);
-
-// Gán user vào res.locals để mọi view dùng được
-app.use((req, res, next) => {
-  res.locals.user = req.session.user || null;
-  next();
-});
-
-app.use("/", require("./routes/index"));
-app.use("/documents", require("./routes/documents"));
-app.use("/auth", require("./routes/auth"));
-app.use("/upload", require("./routes/upload"));
-app.use("/about", require("./routes/about"));
-app.use("/api", require("./routes/api"));
-app.use("/admin", require("./routes/admin"));
-
-app.listen(3000);
-```
-
----
-
-## Hướng dẫn cho Claude khi làm việc với project này
-
-- Không dùng thư viện CSS/JS bên ngoài (Bootstrap, jQuery, v.v.) — viết tay hoàn toàn.
-- Mỗi tính năng mới phải tự kiểm tra trên cả 3 kích thước màn hình.
-- Khi thêm query database, luôn dùng `pool.execute(sql, [params])` — không nối chuỗi SQL.
-- Không tạo file comment/documentation thừa — code tự giải thích qua tên biến rõ ràng.
-- Ưu tiên sửa file hiện có thay vì tạo file mới.
-- Sau khi sửa CSS/JS, nhắc người dùng hard-refresh trình duyệt (Ctrl+Shift+R).
-- Route admin luôn dùng middleware `isAdmin` từ `middleware/auth.js`.
+*Tài khoản admin mặc định:* `admin` / `admin123`

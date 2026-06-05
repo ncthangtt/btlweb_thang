@@ -9,7 +9,8 @@
     <div class="doc-detail-main">
       <div class="doc-detail-card">
         <div class="doc-detail-header">
-          <span class="doc-subject-badge"><%= doc.subject || 'Khác' %></span>
+          <img class="doc-icon" src="<%= doc.subject==='Lập trình'?'/image/it.png':doc.subject==='Toán cao cấp'?'/image/math.png':doc.subject==='Lý đại cương'?'/image/physics.png':doc.subject==='Hóa đại cương'?'/image/science.png':doc.subject==='Triết học'?'/image/philosophy.png':'/image/file.png' %>" alt="images">
+          <br><span class="doc-subject-badge"><%= doc.subject || 'Khác' %></span>
           <h1 class="doc-detail-title"><%= doc.title %></h1>
           <div class="doc-detail-meta">
             <span>👤 <%= doc.username || 'Ẩn danh' %></span>
@@ -100,7 +101,8 @@
 </div>
 
 <script>
-const BANNED_WORDS = ['spam', 'quảng cáo', 'hack', 'xxx', 'cheat', 'lừa đảo'];
+  // Khởi tạo từ bị cấm
+const BANNED_WORDS = ['spam', 'quảng cáo', 'hack', 'xxx', 'cheat', 'lừa đảo', 'thắng', 'Công Thắng', 'mẹ', 'cờ bạc', 'ngu'];
 let selectedRating = 0;
 
 document.querySelectorAll('.star').forEach(star => {

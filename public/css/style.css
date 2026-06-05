@@ -415,21 +415,7 @@ button {
 .section .fa-solid {
   font-size: 2.5rem;
 }
-.fa-database {
-  color: #4099d9;
-}
-.fa-atom {
-  color: #0f0094;
-}
-.fa-calculator {
-  color: rgb(219, 0, 0);
-}
-.fa-book {
-  color: #ec8e00;
-}
-.fa-file-lines {
-  color: grey;
-}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -490,6 +476,9 @@ button {
 }
 .doc-icon {
   font-size: 2.2rem;
+}
+.doc-card:hover .doc-icon {
+  animation: pulse 2s linear infinite;
 }
 .doc-subject {
   font-size: 0.75rem;
@@ -701,6 +690,10 @@ button {
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
+}
+.doc-detail-layout .doc-icon {
+  height: 5rem;
+  width: 5rem;
 }
 .doc-detail-title {
   font-size: 1.6rem;
@@ -988,7 +981,9 @@ button {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: linear-gradient(90deg, #fceffa, #c9d6ff);
+  background-image: url("/image/cloud.png");
+  background-position: center;
+  background-size: cover;
 }
 .auth-card {
   background: #fff;
@@ -1510,8 +1505,9 @@ footer .desc {
   justify-content: center;
   align-items: center;
   height: 47rem;
-  background: linear-gradient(90deg, #fceffa, #c9d6ff);
-  /* background: linear-gradient(90deg, #a9b7f6 0%, #e7dcf3 100%); */
+  background-image: url("/image/cloud.png");
+  background-position: center;
+  background-size: cover;
 }
 .profile-container {
   width: 60%;
