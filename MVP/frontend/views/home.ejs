@@ -1,0 +1,52 @@
+<%- include("partials/header", { title }) %>
+
+<section class="hero">
+  <div class="container">
+    <h1>A+ Study</h1>
+    <p>Kho tài liệu học tập tối giản, tập trung vào cốt lõi chia sẻ và tương tác.</p>
+    <div style="display: flex; justify-content: center; gap: 15px;">
+      <a href="/documents" class="btn btn-primary">Khám phá ngay</a>
+      <a href="/manage" class="btn btn-outline">Quản lý tài liệu</a>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="margin-top: -40px; margin-bottom: 60px;">
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow); text-align: center;">
+    <div>
+      <h3 style="font-size: 2rem; color: var(--primary);"><%= stats.totalDocs %></h3>
+      <p style="color: var(--text-light);">Tài liệu</p>
+    </div>
+    <div>
+      <h3 style="font-size: 2rem; color: var(--secondary);"><%= stats.totalViews %></h3>
+      <p style="color: var(--text-light);">Lượt xem</p>
+    </div>
+    <div>
+      <h3 style="font-size: 2rem; color: #10b981;"><%= stats.totalComments %></h3>
+      <p style="color: var(--text-light);">Bình luận</p>
+    </div>
+  </div>
+</div>
+
+<section class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2>Tài liệu nổi bật</h2>
+    <a href="/documents" style="color: var(--primary); font-weight: 600;">Xem tất cả &rarr;</a>
+  </div>
+  <div class="grid">
+    <% featured.forEach(doc => { %>
+      <%- include("partials/document-card", { doc }) %>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container" style="margin-top: 60px;">
+  <h2>Mới cập nhật</h2>
+  <div class="grid">
+    <% recent.forEach(doc => { %>
+      <%- include("partials/document-card", { doc }) %>
+    <% }) %>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

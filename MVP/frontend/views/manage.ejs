@@ -1,0 +1,98 @@
+<%- include("partials/header", { title }) %>
+
+<div class="container">
+  <div class="manage-header">
+    <h1>Quản lý tài liệu</h1>
+    <button onclick="document.getElementById('uploadModal').style.display='flex'" class="btn btn-primary">Tải lên tài liệu mới</button>
+  </div>
+
+  <% if (success) { %>
+    <div style="background: #dcfce7; color: #166534; padding: 15px; border-radius: var(--radius); margin-bottom: 20px;">
+      <%= success %>
+    </div>
+  <% } %>
+
+  <% if (error) { %>
+    <div style="background: #fee2e2; color: #991b1b; padding: 15px; border-radius: var(--radius); margin-bottom: 20px;">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <div style="overflow-x: auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên tài liệu</th>
+          <th>Môn học</th>
+          <th>Người đăng</th>
+          <th>Lượt xem</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% docs.forEach(doc => { %>
+          <tr>
+            <td><%= doc.id %></td>
+            <td>
+              <a href="/documents/<%= doc.id %>" style="font-weight: 600; color: var(--primary);"><%= doc.title %></a>
+            </td>
+            <td><%= doc.subject %></td>
+            <td><%= doc.uploader %></td>
+            <td><%= doc.view_count %></td>
+            <td>
+              <form action="/manage/delete/<%= doc.id %>" method="POST" onsubmit="return confirm('Bạn có chắc muốn xóa tài liệu này khỏi MVP?')">
+                <button type="submit" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.85rem;">Xóa</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Simple Upload Modal -->
+<div id="uploadModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+  <div style="background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 style="margin: 0;">Tải tài liệu mới</h2>
+      <button onclick="document.getElementById('uploadModal').style.display='none'" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+    </div>
+
+    <form action="/manage/upload" method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Tiêu đề tài liệu</label>
+        <input type="text" name="title" required class="form-control" placeholder="VD: Đề thi cuối kỳ Giải tích 1">
+      </div>
+      <div class="form-group">
+        <label>Môn học</label>
+        <select name="subject" required class="form-control">
+          <option value="">Chọn môn học</option>
+          <% subjects.forEach(s => { %>
+            <option value="<%= s %>"><%= s %></option>
+          <% }) %>
+          <option value="Khác">Môn học khác</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Người đăng (Tùy chọn)</label>
+        <input type="text" name="uploader" class="form-control" placeholder="Sinh viên ẩn danh">
+      </div>
+      <div class="form-group">
+        <label>Mô tả ngắn</label>
+        <textarea name="description" required class="form-control" rows="3" placeholder="Mô tả nội dung tài liệu..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Chọn file (PDF, DOCX, PPTX)</label>
+        <input type="file" name="file" required class="form-control">
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 10px;">
+        <button type="submit" class="btn btn-primary" style="flex: 1;">Tải lên</button>
+        <button type="button" onclick="document.getElementById('uploadModal').style.display='none'" class="btn btn-outline" style="flex: 1;">Hủy</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

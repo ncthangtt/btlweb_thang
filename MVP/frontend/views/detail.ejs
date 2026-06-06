@@ -1,0 +1,100 @@
+<%- include("partials/header", { title: doc.title }) %>
+
+<div class="container">
+  <div class="detail-grid">
+    <div class="detail-main">
+      <div class="detail-header">
+        <div style="margin-bottom: 10px;">
+          <span class="card-tag"><%= doc.subject %></span>
+        </div>
+        <h1 class="detail-title"><%= doc.title %></h1>
+        <div class="detail-info">
+          <span>Người đăng: <strong><%= doc.uploader %></strong></span>
+          <span>Ngày đăng: <%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></span>
+          <span>Lượt xem: <%= doc.view_count %></span>
+        </div>
+      </div>
+
+      <div class="detail-desc">
+        <p><%= doc.description %></p>
+      </div>
+
+      <div class="doc-actions">
+        <a href="/uploads/<%= doc.file_name %>" target="_blank" class="btn btn-primary">Xem tài liệu</a>
+        <a href="/uploads/<%= doc.file_name %>" download="<%= doc.original_name %>" class="btn btn-outline">Tải về</a>
+      </div>
+
+      <div class="comments-section">
+        <h3>Bình luận & Đánh giá</h3>
+        
+        <form id="commentForm" class="comment-form">
+          <input type="hidden" name="document_id" value="<%= doc.id %>">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+              <label>Họ tên</label>
+              <input type="text" name="name" required class="form-control" placeholder="Nhập tên của bạn">
+            </div>
+            <div class="form-group">
+              <label>Đánh giá</label>
+              <select name="rating" required class="form-control">
+                <option value="5">5 sao - Tuyệt vời</option>
+                <option value="4">4 sao - Tốt</option>
+                <option value="3">3 sao - Bình thường</option>
+                <option value="2">2 sao - Tệ</option>
+                <option value="1">1 sao - Rất tệ</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nội dung</label>
+            <textarea name="content" required class="form-control" rows="3" placeholder="Cảm nghĩ của bạn về tài liệu này..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Gửi bình luận</button>
+        </form>
+
+        <div id="commentList" class="comment-list">
+          <% if (comments.length > 0) { %>
+            <% comments.forEach(c => { %>
+              <div class="comment-item">
+                <div class="comment-meta">
+                  <span class="comment-author"><%= c.name %></span>
+                  <span class="comment-rating">
+                    <% for(let i=1; i<=5; i++) { %>
+                      <%= i <= c.rating ? '★' : '☆' %>
+                    <% } %>
+                  </span>
+                </div>
+                <div class="comment-content"><%= c.content %></div>
+                <div class="comment-date" style="font-size: 0.8rem; color: var(--text-light); margin-top: 5px;">
+                  <%= new Date(c.created_at).toLocaleString('vi-VN') %>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p id="noComments" style="text-align: center; color: var(--text-light); padding: 20px;">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <aside class="detail-sidebar">
+      <div style="background: white; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow); position: sticky; top: 90px;">
+        <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Tài liệu liên quan</h3>
+        <% if (related.length > 0) { %>
+          <div style="display: flex; flex-direction: column; gap: 15px;">
+            <% related.forEach(r => { %>
+              <a href="/documents/<%= r.id %>" style="display: block; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+                <h4 style="font-size: 1rem; margin-bottom: 5px; color: var(--text);"><%= r.title %></h4>
+                <span style="font-size: 0.8rem; color: var(--primary);"><%= r.subject %></span>
+              </a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p style="font-size: 0.9rem; color: var(--text-light);">Không có tài liệu liên quan nào khác.</p>
+        <% } %>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

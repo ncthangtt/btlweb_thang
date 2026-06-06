@@ -1,0 +1,14 @@
+<a class="card" href="/documents/<%= doc.id %>">
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="card-tag"><%= doc.subject %></span>
+      <span><%= doc.view_count %> lượt xem</span>
+    </div>
+    <h3 class="card-title"><%= doc.title %></h3>
+    <p class="card-desc"><%= doc.description %></p>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; font-size: 0.85rem; color: var(--text-light);">
+      <span><%= doc.uploader %></span>
+      <span><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></span>
+    </div>
+  </div>
+</a>

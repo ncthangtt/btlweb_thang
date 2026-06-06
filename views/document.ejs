@@ -1,4 +1,4 @@
-<!-- [Nhiệm vụ: Hoàng Mạc Gia Phú & Nguyễn Công Thắng] -->
+<!-- [Nhiệm vụ: ] -->
 <!-- Chức năng: Trang chi tiết tài liệu và Hệ thống bình luận -->
 <!-- Tiêu chí: Tăng lượt xem, Bình luận AJAX, Lọc từ ngữ vi phạm -->
 
@@ -113,7 +113,7 @@
 </div>
 
 <script>
-/* 
+/*
    [Thắng phụ trách chức năng này]
    Đây là phần em xử lý tương tác AJAX và bộ lọc nội dung.
    Nhóm em thống nhất lọc từ ngữ nhạy cảm ngay tại phía Client để giảm tải cho Server và phản hồi lỗi cho user nhanh hơn.
@@ -147,7 +147,7 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const content = document.getElementById('cContent').value.toLowerCase();
   const errEl = document.getElementById('comment-error');
-  
+
   // [Bước lọc từ khóa] Em dùng hàm some() check xem có dính từ nào trong mảng blacklist không ạ
   const hasBanned = BANNED_WORDS.some(w => content.includes(w));
   if (hasBanned) {
@@ -155,7 +155,7 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
     errEl.classList.remove('hidden');
     return;
   }
-  
+
   if (!selectedRating) {
     errEl.textContent = 'Thầy vui lòng chọn số sao đánh giá giúp nhóm em với ạ.';
     errEl.classList.remove('hidden');
@@ -167,8 +167,8 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
   const data = new FormData(form);
   const body = Object.fromEntries(data.entries());
 
-  /* 
-     Đoạn Fetch này em thực hiện luồng Request-Response: 
+  /*
+     Đoạn Fetch này em thực hiện luồng Request-Response:
      Em đẩy data JSON lên, đợi Server lưu xong rồi em prepend luôn bình luận mới vào danh sách.
      Thầy sẽ thấy nó hiện ra ngay mà thanh địa chỉ trình duyệt không hề bị xoay xoay ạ.
   */
@@ -194,14 +194,14 @@ document.getElementById('commentForm').addEventListener('submit', async (e) => {
         </div>
         <p>${c.content}</p>
       </div>`;
-    
+
     const list = document.getElementById('comments-list');
     list.insertBefore(item, list.firstChild);
-    
+
     // Cập nhật lại con số hiển thị cho sinh động
     const cnt = document.getElementById('comment-count');
     cnt.textContent = parseInt(cnt.textContent) + 1;
-    
+
     form.reset();
     selectedRating = 0;
     document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));

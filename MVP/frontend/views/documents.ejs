@@ -1,0 +1,36 @@
+<%- include("partials/header", { title }) %>
+
+<section class="hero" style="padding: 40px 0;">
+  <div class="container">
+    <h1>Kho tài liệu</h1>
+    <p>Tìm kiếm và lọc tài liệu học tập theo nhu cầu của bạn.</p>
+    
+    <form action="/documents" method="GET" style="max-width: 800px; margin: 30px auto 0; display: flex; gap: 10px;">
+      <input type="text" name="q" value="<%= q %>" placeholder="Tìm tên tài liệu, mô tả..." class="form-control" style="flex: 2;">
+      <select name="subject" class="form-control" style="flex: 1;">
+        <option value="">Tất cả môn học</option>
+        <% subjects.forEach(s => { %>
+          <option value="<%= s %>" <%= selectedSubject === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+      <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+    </form>
+  </div>
+</section>
+
+<div class="container" style="min-height: 400px; margin-top: 40px;">
+  <% if (docs.length > 0) { %>
+    <div class="grid">
+      <% docs.forEach(doc => { %>
+        <%- include("partials/document-card", { doc }) %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div style="text-align: center; padding: 100px 0;">
+      <p style="font-size: 1.2rem; color: var(--text-light);">Không tìm thấy tài liệu nào phù hợp.</p>
+      <a href="/documents" style="color: var(--primary);">Xóa bộ lọc</a>
+    </div>
+  <% } %>
+</div>
+
+<%- include("partials/footer") %>
