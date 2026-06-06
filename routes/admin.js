@@ -1,7 +1,7 @@
-/* 
+/*
    [Thắng phụ trách module Admin]
-   Em tập trung xây dựng các chức năng quản trị tập trung để giúp thầy dễ dàng kiểm soát nội dung.
-   Em áp dụng đúng tinh thần CRUD (Create, Read, Update, Delete) cho mảng tài liệu và bình luận ạ.
+   Tập trung xây dựng các chức năng quản trị tập trung để dễ dàng kiểm soát nội dung.
+   Áp dụng đúng tinh thần CRUD (Create, Read, Update, Delete) cho mảng tài liệu và bình luận.
 */
 
 const express = require("express");
@@ -9,12 +9,12 @@ const router = express.Router();
 const { db } = require("../config/db"); // Lấy chính xác thuộc tính db ra
 const { isAdmin } = require("../middleware/auth");
 
-// Đoạn này em 'mượn' middleware isAdmin của Phú để bảo vệ các route bên dưới ạ
+// Sử dụng middleware isAdmin để chỉ cho phép admin vào
 router.use(isAdmin);
 
 /**
  * [Trang Dashboard Thống kê]
- * Em dùng các hàm tính toán của SQL như SUM, COUNT để lấy dữ liệu thực tế từ DB.
+ * Dùng các hàm tính toán của SQL như SUM, COUNT để lấy dữ liệu thực tế từ DB.
  * Việc này giúp admin có cái nhìn tổng quan về độ 'hot' của website qua số lượt xem.
  */
 router.get("/", (req, res) => {
@@ -41,7 +41,7 @@ router.get("/", (req, res) => {
     const totalUsers = usersRow ? usersRow.totalUsers : 0;
     const totalComments = commentsRow ? commentsRow.totalComments : 0;
 
-    // Em lấy thêm 5 bài mới nhất hiện lên Dashboard cho sinh động ạ
+    // Lấy 5 bài mới nhất hiện lên Dashboard
     const recentDocs = db
       .prepare(
         `
@@ -69,11 +69,11 @@ router.get("/", (req, res) => {
 
 /**
  * [Quản lý danh sách tài liệu]
- * Trang này em liệt kê toàn bộ tài liệu đã được duyệt để admin dễ dàng quản lý ạ.
+ * Liệt kê toàn bộ tài liệu đã được duyệt để admin dễ dàng quản lý.
  */
 router.get("/documents", (req, res) => {
   try {
-    // Lôi TOÀN BỘ tài liệu trong DB ra (bất kể status nào để admin quản lý)
+    // Lấy các tài liệu đã được duyệt từ DB
     const docs = db
       .prepare(
         `
@@ -96,7 +96,7 @@ router.get("/documents", (req, res) => {
 
 /**
  * [Chức năng Duyệt tài liệu]
- * Khi admin bấm duyệt, em cập nhật status sang 1 để bài viết xuất hiện ngoài trang chủ ạ.
+ * Khi admin bấm duyệt, cập nhật status sang 1 để bài viết xuất hiện ngoài trang chủ
  */
 router.post("/documents/approve/:id", (req, res) => {
   try {
@@ -112,7 +112,7 @@ router.post("/documents/approve/:id", (req, res) => {
 
 /**
  * [Chức năng Xóa tài liệu - DELETE]
- * Em thực thi lệnh DELETE để gỡ bỏ tài liệu khỏi hệ thống.
+ * Thực thi lệnh DELETE để gỡ bỏ tài liệu khỏi hệ thống.
  */
 router.post("/documents/delete/:id", (req, res) => {
   try {
@@ -126,7 +126,7 @@ router.post("/documents/delete/:id", (req, res) => {
 
 /**
  * [Chỉnh sửa tài liệu - UPDATE]
- * Bước 1: Em lấy thông tin cũ của tài liệu hiện lên form để admin dễ sửa ạ.
+ * Lấy thông tin cũ của tài liệu hiện lên form để admin sửa.
  */
 router.get("/documents/edit/:id", (req, res) => {
   try {
@@ -142,7 +142,7 @@ router.get("/documents/edit/:id", (req, res) => {
 });
 
 /**
- * Bước 2: Nhận dữ liệu mới từ form và cập nhật vào CSDL ạ.
+ * Bước 2: Nhận dữ liệu mới từ form và cập nhật vào CSDL
  */
 router.post("/documents/edit/:id", (req, res) => {
   const { title, description, subject } = req.body;
@@ -159,7 +159,7 @@ router.post("/documents/edit/:id", (req, res) => {
 
 /**
  * [Quản lý Bình luận]
- * Em liệt kê mọi bình luận của user để admin kịp thời gỡ bỏ nội dung xấu ạ.
+ * Hiện mọi bình luận của user để admin kịp thời gỡ bỏ nội dung xấu
  */
 router.get("/comments", (req, res) => {
   try {
@@ -195,7 +195,7 @@ router.post("/comments/delete/:id", (req, res) => {
 
 /**
  * [Danh sách chờ duyệt]
- * Trang này em dành riêng cho các bài mới đăng, Admin sẽ check nội dung trước khi cho hiện ạ.
+ * Trang này dành riêng cho các bài mới đăng, Admin sẽ check nội dung trước khi duyệt
  */
 router.get("/pending-document", (req, res) => {
   try {
@@ -212,7 +212,7 @@ router.get("/pending-document", (req, res) => {
       )
       .all();
 
-    // Render chuẩn ra file giao diện duyệt
+    // Render ra file
     res.render("admin/pending-documents", { docs });
   } catch (err) {
     console.error("Lỗi tải trang chờ duyệt:", err);

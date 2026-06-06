@@ -298,6 +298,7 @@ button {
 .hamburger.open span:nth-child(2) {
   opacity: 0;
 }
+
 .hamburger.open span:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -5px);
 }
@@ -1472,34 +1473,7 @@ footer .desc {
   margin-bottom: 2rem;
 }
 
-/* ===== RESPONSIVE — TABLET 801px–1200px ===== */
-@media (min-width: 801px) and (max-width: 1200px) {
-  .doc-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .feature-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .footer-inner {
-    grid-template-columns: 1fr 1fr;
-  }
-  .doc-detail-layout {
-    grid-template-columns: 1fr;
-  }
-  .doc-sidebar {
-    position: static;
-  }
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-  .contact-info-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-/* TRANG CA NHAN*/
+/* ==== USER INFO  */
 .background {
   display: flex;
   justify-content: center;
@@ -1529,7 +1503,7 @@ footer .desc {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-top: -60px; /* Đẩy avatar đè lên banner */
+  margin-top: -60px;
   margin-bottom: 30px;
 }
 
@@ -1749,26 +1723,11 @@ footer .desc {
 .log-in {
   display: none;
 }
-/* --- 7. RESPONSIVE  --- */
-@media screen and (max-width: 1200px) {
-  .profile-container {
-    width: 85%; /* Nới rộng khung container ra thay vì cố định 50% */
-    height: auto; /* Bỏ chiều cao cố định để không bị tràn chữ khi co màn hình */
-    min-height: 55rem;
-  }
 
-  .profile-body {
-    padding: 0 30px 30px 30px; /* Thu nhỏ bớt padding */
-    gap: 20px;
-  }
-}
-
-/* -----------------------------------------
-   2. Dành cho màn hình Điện thoại di động (Dưới 800px)
-   ----------------------------------------- */
+/* ===== RESPONSIVE — MOBILE ≤800px ===== */
 @media screen and (max-width: 800px) {
   .profile-container {
-    width: 95%; /* Tối ưu không gian hiển thị sát viền màn hình điện thoại */
+    width: 95%;
     margin: 15px auto;
     border-radius: 12px;
     height: auto;
@@ -1776,26 +1735,26 @@ footer .desc {
   }
 
   .profile-header {
-    height: 110px; /* Giảm chiều cao banner phía trên cho đỡ chiếm diện tích */
+    height: 110px;
   }
 
   .profile-meta-wrapper {
     padding: 0 20px;
-    margin-top: -50px; /* Cân đối lại khoảng cách đè lên banner */
-    flex-direction: column; /* Chuyển tên và ngày tham gia thành dạng dọc */
-    align-items: center; /* Căn giữa toàn bộ cụm tên/avatar */
+    margin-top: -50px;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     gap: 15px;
   }
 
   .user-main-info {
-    flex-direction: column; /* Xếp chồng avatar lên trên Tên đăng nhập */
+    flex-direction: column;
     align-items: center;
     gap: 10px;
   }
 
   .avatar-box img {
-    width: 100px; /* Thu nhỏ avatar một chút cho vừa màn hình dọc */
+    width: 100px;
     height: 100px;
   }
 
@@ -1806,15 +1765,13 @@ footer .desc {
   }
 
   .user-title h2 {
-    font-size: 20px; /* Giảm cỡ chữ tên đăng nhập */
+    font-size: 20px;
   }
 
   .verified-badge {
     margin-left: 0;
-    margin-top: 6px; /* Đẩy badge xác thực xuống dưới tên thay vì bị lệch sang một bên */
+    margin-top: 6px;
   }
-
-  /* Chuyển bố cục 2 cột thành 1 cột dọc duy nhất */
   .profile-body {
     grid-template-columns: 1fr;
     padding: 0 20px 20px 20px;
@@ -1825,34 +1782,28 @@ footer .desc {
     gap: 20px;
   }
 
-  /* Tối ưu lại banner bảo mật 2 lớp trên điện thoại */
   .security-banner {
-    flex-direction: column; /* Chuyển nút bấm và chữ thành hàng dọc */
+    flex-direction: column;
     align-items: flex-start;
     gap: 15px;
     padding: 16px;
   }
 
   .btn-manage {
-    width: 100%; /* Cho nút "Kích hoạt" kéo dài full chiều rộng để dễ bấm */
+    width: 100%;
     text-align: center;
     padding: 10px;
   }
 
-  /* Căn chỉnh lại nút Đăng xuất */
   .action-card {
-    justify-content: center; /* Căn giữa nút đăng xuất cho cân đối trên điện thoại */
-    width: 100%;
+    justify-content: center;
     margin-top: 10px;
   }
 
   .btn-logout {
-    width: 100%; /* Nút đăng xuất to, rõ ràng, dễ chạm cảm ứng */
+    width: 100%;
     text-align: center;
   }
-}
-/* ===== RESPONSIVE — MOBILE ≤800px ===== */
-@media (max-width: 800px) {
   .hamburger {
     display: flex;
   }
@@ -1988,6 +1939,46 @@ footer .desc {
   .doc-detail-meta {
     flex-direction: column;
     gap: 0.5rem;
+  }
+}
+/* ===== RESPONSIVE — TABLET 801px–1200px ===== */
+@media (min-width: 801px) and (max-width: 1200px) {
+  .background {
+    height: 65rem;
+  }
+  .profile-container {
+    width: 85%;
+    height: auto;
+    min-height: 55rem;
+  }
+
+  .profile-body {
+    padding: 0 30px 30px 30px;
+    gap: 20px;
+  }
+  .doc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .doc-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .doc-sidebar {
+    position: static;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-info-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

@@ -1,7 +1,7 @@
-/* 
-   [Em (Giang) phụ trách trang Giới thiệu & Liên hệ]
-   Em xây dựng trang này để giới thiệu về sứ mệnh của nhóm em và 
-   cung cấp một kênh để người dùng có thể gửi góp ý trực tiếp về cho nhóm ạ.
+/*
+   [Giang phụ trách trang Giới thiệu & Liên hệ]
+   Xây dựng trang này để giới thiệu về sứ mệnh của nhóm em và
+   cung cấp một kênh để người dùng có thể gửi góp ý trực tiếp về cho nhóm.
 */
 
 const express = require("express");
@@ -14,27 +14,27 @@ router.get("/", (req, res) =>
 );
 
 /**
- * Xử lý khi thầy gửi Form góp ý (POST)
- * Logic: Em nhận thông tin -> Kiểm tra xem thầy có bỏ trống trường nào không -> Lưu vào bảng 'contacts' ạ.
+ * Xử lý khi user gửi Form góp ý (POST)
+ * Logic: Nhận thông tin -> Kiểm tra xem có bỏ trống trường nào không -> Lưu vào bảng 'contacts'.
  */
 router.post("/contact", async (req, res) => {
   const { name, email, message } = req.body;
-  
+
   if (!name || !email || !message) {
     return res.render("about", {
-      error: "Thầy vui lòng điền đầy đủ thông tin để em dễ phản hồi lại ạ.",
+      error: "Vui lòng điền đầy đủ thông tin",
       success: null,
     });
   }
-  
-  // Em thực hiện lưu góp ý vào DB để nhóm em có thể đọc được sau này ạ
+
+  // Thực hiện lưu góp ý vào DB
   await pool.execute(
     "INSERT INTO contacts (name, email, message) VALUES (?, ?, ?)",
     [name, email, message],
   );
-  
+
   res.render("about", {
-    success: "Em đã nhận được ý kiến của thầy rồi ạ! Cảm ơn thầy đã góp ý cho nhóm em.",
+    success: "Đã gửi ý kiến thành công",
     error: null,
   });
 });
