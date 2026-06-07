@@ -1,36 +1,39 @@
 <%- include("partials/header", { title }) %>
 
-<section class="hero" style="padding: 40px 0;">
-  <div class="container">
-    <h1>Kho tài liệu</h1>
-    <p>Tìm kiếm và lọc tài liệu học tập theo nhu cầu của bạn.</p>
+<section class="container section card-anim">
+  <div style="max-width: 800px; margin-bottom: 4rem;">
+    <span class="hero-tag">Thư viện số</span>
+    <h1 class="section-title">Kho tài liệu học tập</h1>
+    <p>Sử dụng bộ lọc thông minh để tìm kiếm nguồn tài liệu phù hợp nhất cho lộ trình học tập của bạn.</p>
     
-    <form action="/documents" method="GET" style="max-width: 800px; margin: 30px auto 0; display: flex; gap: 10px;">
-      <input type="text" name="q" value="<%= q %>" placeholder="Tìm tên tài liệu, mô tả..." class="form-control" style="flex: 2;">
-      <select name="subject" class="form-control" style="flex: 1;">
-        <option value="">Tất cả môn học</option>
-        <% subjects.forEach(s => { %>
-          <option value="<%= s %>" <%= selectedSubject === s ? 'selected' : '' %>><%= s %></option>
-        <% }) %>
-      </select>
-      <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+    <form action="/documents" method="GET" style="display: flex; gap: 1.2rem; margin-top: 3rem; flex-wrap: wrap;">
+      <div style="flex-grow: 1; min-width: 300px;">
+        <input type="text" name="q" value="<%= q %>" placeholder="Tìm tên tài liệu, môn học..." class="form-control">
+      </div>
+      <div style="min-width: 200px;">
+        <select name="subject" class="form-control">
+          <option value="">Tất cả môn học</option>
+          <% subjects.forEach(s => { %>
+            <option value="<%= s %>" <%= selectedSubject === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="padding: 0 2.5rem;">Tìm kiếm</button>
     </form>
   </div>
-</section>
 
-<div class="container" style="min-height: 400px; margin-top: 40px;">
   <% if (docs.length > 0) { %>
-    <div class="grid">
+    <div class="grid grid-3">
       <% docs.forEach(doc => { %>
         <%- include("partials/document-card", { doc }) %>
       <% }) %>
     </div>
   <% } else { %>
-    <div style="text-align: center; padding: 100px 0;">
-      <p style="font-size: 1.2rem; color: var(--text-light);">Không tìm thấy tài liệu nào phù hợp.</p>
-      <a href="/documents" style="color: var(--primary);">Xóa bộ lọc</a>
+    <div style="text-align: center; padding: 8rem 0; background: var(--bg-surface); border-radius: var(--radius-lg); border: 2px dashed var(--accent-secondary);" class="card-anim">
+      <p style="font-size: 1.3rem; color: var(--text-muted); font-weight: 700; margin-bottom: 2.5rem;">Không tìm thấy tài liệu phù hợp với tiêu chí của bạn.</p>
+      <a href="/documents" class="btn btn-outline">Làm mới bộ lọc</a>
     </div>
   <% } %>
-</div>
+</section>
 
 <%- include("partials/footer") %>

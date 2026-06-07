@@ -1,14 +1,23 @@
-<a class="card" href="/documents/<%= doc.id %>">
-  <div class="card-body">
-    <div class="card-meta">
-      <span class="card-tag"><%= doc.subject %></span>
-      <span><%= doc.view_count %> lượt xem</span>
+<div class="card-anim">
+  <a class="card" href="/documents/<%= doc.id %>">
+    <div style="margin-bottom: 1rem;">
+      <span class="subject-pill"><%= doc.subject %></span>
     </div>
-    <h3 class="card-title"><%= doc.title %></h3>
-    <p class="card-desc"><%= doc.description %></p>
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; font-size: 0.85rem; color: var(--text-light);">
-      <span><%= doc.uploader %></span>
-      <span><%= new Date(doc.created_at).toLocaleDateString('vi-VN') %></span>
+    
+    <h3 style="font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--text-main);"><%= doc.title %></h3>
+    
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 2rem; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+      <%= doc.description %>
+    </p>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.2rem; border-top: 1px solid var(--border-soft);">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="width: 24px; height: 24px; background: var(--accent-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800;">
+          <%= doc.uploader.charAt(0) %>
+        </div>
+        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);"><%= doc.uploader %></span>
+      </div>
+      <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-secondary);"><%= doc.view_count %> Views</div>
     </div>
-  </div>
-</a>
+  </a>
+</div>

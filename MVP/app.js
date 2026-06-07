@@ -21,6 +21,18 @@ app.use((req, res) => {
   res.status(404).render("404", { title: "Không tìm thấy trang" });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`A+ Study MVP đang chạy tại http://localhost:${PORT}`);
+});
+
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    const ALT_PORT = Number(PORT) + 1;
+    console.log(`Cổng ${PORT} đã bị chiếm, đang thử khởi động tại http://localhost:${ALT_PORT}...`);
+    app.listen(ALT_PORT, () => {
+      console.log(`A+ Study MVP đã khởi động thành công tại http://localhost:${ALT_PORT}`);
+    });
+  } else {
+    console.error(e);
+  }
 });

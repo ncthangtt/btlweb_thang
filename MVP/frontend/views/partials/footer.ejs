@@ -1,12 +1,40 @@
   </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>A+ Study MVP</strong>
-        <p>Phiên bản tối giản của website chia sẻ tài liệu học tập, tập trung vào tìm kiếm, upload, bình luận và đánh giá.</p>
+  <footer style="border-top: 1px solid var(--border); padding: 8rem 0; margin-top: 8rem;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4rem;">
+      <div style="max-width: 400px;">
+        <a class="brand" href="/" style="margin-bottom: 1.5rem;">
+          <span class="brand-mark">A+</span>
+          <span class="brand-text">Study</span>
+        </a>
+        <p class="text-small">
+          Trang web chia sẻ tài liệu hàng đầu Việt Nam
+        </p>
       </div>
-      <a href="/documents">Xem tài liệu</a>
-      <a href="/manage">Thêm tài liệu</a>
+
+      <div style="display: flex; gap: 6rem;">
+        <div>
+          <span class="text-mono" style="font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1.5rem; display: block;">Navigation</span>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="/" class="text-small" style="text-decoration: none; font-weight: 500;">Trang chủ</a>
+            <a href="/documents" class="text-small" style="text-decoration: none; font-weight: 500;">Tài liệu</a>
+            <a href="/manage" class="text-small" style="text-decoration: none; font-weight: 500;">Quản lý</a>
+          </div>
+        </div>
+        <div>
+          <span class="text-mono" style="font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1.5rem; display: block;">Legal</span>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <span class="text-small" style="font-weight: 500;">Privacy Policy</span>
+            <span class="text-small" style="font-weight: 500;">Terms of Use</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top: 6rem; padding-top: 3rem; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center;">
+      <span class="text-mono" style="font-size: 0.6rem; color: #94a3b8;">&copy; 2026 A+ Study Archive. All rights reserved.</span>
+      <div style="display: flex; gap: 2rem;">
+        <span class="text-mono" style="font-size: 0.6rem; color: #94a3b8;">System Status: Operational</span>
+      </div>
     </div>
   </footer>
   <script src="/js/main.js"></script>

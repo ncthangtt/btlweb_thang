@@ -66,14 +66,7 @@ Cấu trúc dự án nên rõ ràng, dễ bảo trì và phản ánh mô hình M
 │   ├── about.ejs
 │   ├── user-info.ejs
 │   └── 404.ejs
-├── astudy.db
-├── database.sql
-├── app.js
-├── package.json
-├── package-lock.json
-├── README.md
-└── Bao_cao_BTL_Web.md
-```
+
 
 ## Giải thích các thư mục chính
 

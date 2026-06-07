@@ -1,48 +1,56 @@
 <%- include("partials/header", { title }) %>
 
-<div class="container">
-  <div class="manage-header">
-    <h1>Quản lý tài liệu</h1>
-    <button onclick="document.getElementById('uploadModal').style.display='flex'" class="btn btn-primary">Tải lên tài liệu mới</button>
+<div class="container section">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem;" class="card-anim">
+    <div>
+      <span class="hero-tag">Trình quản lý</span>
+      <h1 class="section-title">Hệ thống lưu trữ MVP</h1>
+      <p style="color: var(--text-muted);">Quản lý cơ sở dữ liệu tài liệu học tập của bạn một cách trực quan.</p>
+    </div>
+    <button onclick="document.getElementById('uploadModal').style.display='flex'" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;">Tải lên tài liệu mới</button>
   </div>
 
   <% if (success) { %>
-    <div style="background: #dcfce7; color: #166534; padding: 15px; border-radius: var(--radius); margin-bottom: 20px;">
+    <div style="background: #f0fdf4; color: #166534; padding: 1.5rem; border-radius: 16px; margin-bottom: 3rem; border-left: 10px solid var(--accent-secondary); box-shadow: var(--shadow-warm);" class="card-anim">
+      <strong style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem; color: var(--accent-secondary);">Thành công</strong>
       <%= success %>
     </div>
   <% } %>
 
   <% if (error) { %>
-    <div style="background: #fee2e2; color: #991b1b; padding: 15px; border-radius: var(--radius); margin-bottom: 20px;">
+    <div style="background: #fef2f2; color: #991b1b; padding: 1.5rem; border-radius: 16px; margin-bottom: 3rem; border-left: 10px solid var(--accent-tertiary); box-shadow: var(--shadow-warm);" class="card-anim">
+      <strong style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem; color: var(--accent-tertiary);">Lỗi hệ thống</strong>
       <%= error %>
     </div>
   <% } %>
 
-  <div style="overflow-x: auto;">
-    <table class="data-table">
+  <div style="overflow-x: auto; background: var(--bg-surface); border-radius: var(--radius-lg); border: 2px solid var(--border-soft); box-shadow: var(--shadow-warm);" class="card-anim">
+    <table style="width: 100%; border-collapse: collapse;">
       <thead>
-        <tr>
-          <th>ID</th>
-          <th>Tên tài liệu</th>
-          <th>Môn học</th>
-          <th>Người đăng</th>
-          <th>Lượt xem</th>
-          <th>Thao tác</th>
+        <tr style="background: var(--bg-deep);">
+          <th style="text-align: left; padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">ID</th>
+          <th style="text-align: left; padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Tiêu đề</th>
+          <th style="text-align: left; padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Chuyên mục</th>
+          <th style="text-align: left; padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Người đóng góp</th>
+          <th style="text-align: left; padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Tương tác</th>
+          <th style="text-align: right; padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Quản lý</th>
         </tr>
       </thead>
       <tbody>
         <% docs.forEach(doc => { %>
-          <tr>
-            <td><%= doc.id %></td>
-            <td>
-              <a href="/documents/<%= doc.id %>" style="font-weight: 600; color: var(--primary);"><%= doc.title %></a>
+          <tr style="border-bottom: 2px solid var(--bg-deep); transition: 0.4s;" onmouseover="this.style.background='var(--bg-deep)'" onmouseout="this.style.background='var(--bg-surface)'">
+            <td style="padding: 1.5rem; font-weight: 800; color: var(--accent-tertiary);"><%= doc.id %></td>
+            <td style="padding: 1.5rem;">
+              <a href="/documents/<%= doc.id %>" style="font-weight: 800; color: var(--accent-primary); font-size: 1.1rem;"><%= doc.title %></a>
             </td>
-            <td><%= doc.subject %></td>
-            <td><%= doc.uploader %></td>
-            <td><%= doc.view_count %></td>
-            <td>
-              <form action="/manage/delete/<%= doc.id %>" method="POST" onsubmit="return confirm('Bạn có chắc muốn xóa tài liệu này khỏi MVP?')">
-                <button type="submit" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.85rem;">Xóa</button>
+            <td style="padding: 1.5rem;">
+              <span class="subject-pill" style="margin: 0; padding: 0.3rem 0.8rem; font-size: 0.7rem;"><%= doc.subject %></span>
+            </td>
+            <td style="padding: 1.5rem; font-size: 0.95rem; font-weight: 600; color: var(--text-main);"><%= doc.uploader %></td>
+            <td style="padding: 1.5rem; font-size: 0.95rem; font-weight: 800; color: var(--accent-secondary);"><%= doc.view_count %> Views</td>
+            <td style="padding: 1.5rem; text-align: right;">
+              <form action="/manage/delete/<%= doc.id %>" method="POST" onsubmit="return confirm('Hành động này không thể hoàn tác. Xóa tài liệu này?')" style="display: inline;">
+                <button type="submit" style="background: var(--bg-surface); color: var(--accent-tertiary); border: none; padding: 0.6rem 1.2rem; border-radius: 10px; font-weight: 800; font-size: 0.75rem; cursor: pointer; transition: 0.3s; text-transform: uppercase;" onmouseover="this.style.background='var(--accent-tertiary)'; this.style.color='white'" onmouseout="this.style.background='var(--bg-surface)'; this.style.color='var(--accent-tertiary)'">Xóa bỏ</button>
               </form>
             </td>
           </tr>
@@ -52,44 +60,57 @@
   </div>
 </div>
 
-<!-- Simple Upload Modal -->
-<div id="uploadModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
-  <div style="background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-      <h2 style="margin: 0;">Tải tài liệu mới</h2>
-      <button onclick="document.getElementById('uploadModal').style.display='none'" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+<!-- Modal Upload Colorful -->
+<div id="uploadModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(30, 58, 138, 0.4); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center;">
+  <div class="card-anim active" style="background: var(--bg-base); padding: 4rem; border-radius: var(--radius-lg); width: 100%; max-width: 650px; box-shadow: 0 40px 100px rgba(30, 58, 138, 0.2); border: 1px solid var(--accent-secondary);">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3.5rem;">
+      <div>
+        <span class="hero-tag">Đóng góp tri thức</span>
+        <h2 style="font-size: 2.2rem; color: var(--accent-primary); margin: 0;">Tải lên tài liệu mới</h2>
+      </div>
+      <button onclick="document.getElementById('uploadModal').style.display='none'" style="background: none; border: none; font-size: 2.5rem; color: var(--accent-tertiary); cursor: pointer; line-height: 0.4;">&times;</button>
     </div>
-
+    
     <form action="/manage/upload" method="POST" enctype="multipart/form-data">
-      <div class="form-group">
-        <label>Tiêu đề tài liệu</label>
-        <input type="text" name="title" required class="form-control" placeholder="VD: Đề thi cuối kỳ Giải tích 1">
+      <div style="margin-bottom: 2rem;">
+        <label style="display: block; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;">Tiêu đề bản ghi</label>
+        <input type="text" name="title" required class="form-control" placeholder="VD: Cơ sở dữ liệu nâng cao - Lab 4">
       </div>
-      <div class="form-group">
-        <label>Môn học</label>
-        <select name="subject" required class="form-control">
-          <option value="">Chọn môn học</option>
-          <% subjects.forEach(s => { %>
-            <option value="<%= s %>"><%= s %></option>
-          <% }) %>
-          <option value="Khác">Môn học khác</option>
-        </select>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+        <div>
+          <label style="display: block; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;">Danh mục học thuật</label>
+          <select name="subject" required class="form-control">
+            <option value="">Chọn lĩnh vực...</option>
+            <% subjects.forEach(s => { %>
+              <option value="<%= s %>"><%= s %></option>
+            <% }) %>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <div>
+          <label style="display: block; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;">Người thực hiện</label>
+          <input type="text" name="uploader" class="form-control" placeholder="Tên của bạn">
+        </div>
       </div>
-      <div class="form-group">
-        <label>Người đăng (Tùy chọn)</label>
-        <input type="text" name="uploader" class="form-control" placeholder="Sinh viên ẩn danh">
+
+      <div style="margin-bottom: 2rem;">
+        <label style="display: block; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;">Tóm tắt nội dung</label>
+        <textarea name="description" required class="form-control" rows="3" placeholder="Mô tả ngắn gọn nội dung tài liệu..."></textarea>
       </div>
-      <div class="form-group">
-        <label>Mô tả ngắn</label>
-        <textarea name="description" required class="form-control" rows="3" placeholder="Mô tả nội dung tài liệu..."></textarea>
+      
+      <div style="margin-bottom: 3.5rem;">
+        <label style="display: block; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;">Tệp tin đính kèm (PDF/DOCX)</label>
+        <div style="position: relative; background: var(--bg-surface); border: 2px dashed var(--accent-secondary); padding: 2.5rem; text-align: center; border-radius: 16px; transition: 0.4s;" onmouseover="this.style.background='var(--bg-deep)'; this.style.borderColor='var(--accent-tertiary)'" onmouseout="this.style.background='var(--bg-surface)'; this.style.borderColor='var(--accent-secondary)'">
+          <input type="file" name="file" required style="position: absolute; inset: 0; opacity: 0; cursor: pointer;">
+          <div style="color: var(--accent-primary); font-weight: 800; font-size: 1rem;">Nhấn để duyệt file hoặc thả tệp vào vùng này</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem; font-weight: 600;">Hệ thống hỗ trợ file lên đến 20MB</div>
+        </div>
       </div>
-      <div class="form-group">
-        <label>Chọn file (PDF, DOCX, PPTX)</label>
-        <input type="file" name="file" required class="form-control">
-      </div>
-      <div style="margin-top: 20px; display: flex; gap: 10px;">
-        <button type="submit" class="btn btn-primary" style="flex: 1;">Tải lên</button>
-        <button type="button" onclick="document.getElementById('uploadModal').style.display='none'" class="btn btn-outline" style="flex: 1;">Hủy</button>
+
+      <div style="display: flex; gap: 1.5rem;">
+        <button type="submit" class="btn btn-primary" style="flex: 2; padding: 1.2rem;">Xác nhận lưu trữ</button>
+        <button type="button" onclick="document.getElementById('uploadModal').style.display='none'" class="btn btn-outline" style="flex: 1; border-color: var(--bg-surface); background: var(--bg-surface);">Hủy</button>
       </div>
     </form>
   </div>
