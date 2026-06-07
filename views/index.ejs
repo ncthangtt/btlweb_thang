@@ -69,22 +69,22 @@
   <div class="container">
     <h2 class="section-title"><img src="/image/why.png" alt="images">Tại sao chọn A+ Study?</h2>
     <div class="feature-grid">
-      <div class="feature-card">
+      <div class="feature-card free-green">
         <img class="feature-icon" src="/image/free.png" alt="images">
         <h3>Miễn phí hoàn toàn</h3>
         <p>Tải về không giới hạn, không cần trả phí</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card high-yellow">
         <img class="feature-icon" src="/image/highquality.png" alt="images">
         <h3>Chất lượng cao</h3>
         <p>Tài liệu được kiểm duyệt bởi cộng đồng</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card update-blue">
         <img class="feature-icon" src="/image/update.png" alt="images">
         <h3>Cập nhật liên tục</h3>
         <p>Thêm tài liệu mới mỗi ngày từ sinh viên</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card community-orange">
         <img class="feature-icon" src="/image/community.png" alt="images">
         <h3>Cộng đồng</h3>
         <p>Kết nối với hàng nghìn sinh viên toàn quốc</p>
@@ -113,15 +113,15 @@
 </div>
 
 <script>
-/* 
-   [Giang phụ trách] 
+/*
+   [Giang phụ trách]
    Phần này em xử lý popup quảng cáo tài liệu nổi bật để tăng tương tác cho website.
    Để đúng theo yêu cầu 'thông minh', em cài đặt 2 cơ chế:
    1. Delay: Em dùng setTimeout để sau đúng 1 phút (60000ms) popup mới hiện, tránh làm phiền user ngay khi vừa vào trang.
-   2. LocalStorage: Nếu user đã đóng popup một lần, em lưu lại trạng thái này. 
+   2. LocalStorage: Nếu user đã đóng popup một lần, em lưu lại trạng thái này.
       Lần sau thầy load lại trang sẽ không thấy popup hiện lên nữa ạ, em làm vậy cho đúng tiêu chí UX của đồ án.
 */
-const popupDelay = 60000; 
+const popupDelay = 60000;
 
 if (!localStorage.getItem('popup_closed')) {
   setTimeout(() => {

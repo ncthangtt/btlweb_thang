@@ -26,8 +26,8 @@ router.get("/", (req, res) => {
 
   if (q) {
     // Dùng LIKE %...% để tìm kiếm tương đối
-    sql += " AND (title LIKE ? OR description LIKE ?)";
-    params.push(`%${q}%`, `%${q}%`);
+    sql += " AND (title LIKE ? OR description LIKE ? OR subject LIKE ?)";
+    params.push(`%${q}%`, `%${q}%`, `%${q}%`);
   }
 
   sql += " ORDER BY created_at DESC";

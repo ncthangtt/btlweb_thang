@@ -451,69 +451,298 @@ button {
 }
 
 /* ===== DOC GRID ===== */
+/* ===== PREMIUM DOCUMENT THEME (SENIOR UI) ===== */
+:root {
+  --it-color: #0ea5e9;
+  --it-bg: rgba(14, 165, 233, 0.1);
+  --math-color: #f59e0b;
+  --math-bg: rgba(245, 158, 11, 0.1);
+  --phys-color: #ef4444;
+  --phys-bg: rgba(239, 68, 68, 0.1);
+  --sci-color: #10b981;
+  --sci-bg: rgba(16, 185, 129, 0.1);
+  --phil-color: #8b5cf6;
+  --phil-bg: rgba(139, 92, 246, 0.1);
+  --default-color: #6366f1;
+  --default-bg: rgba(99, 102, 241, 0.1);
+}
+
 .doc-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 1rem 0;
 }
+
 .doc-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.5rem;
+  --accent: var(--default-color);
+  --accent-light: var(--default-bg);
+
+  background:
+    radial-gradient(
+      circle at 70px 70px,
+      var(--accent-light) 0%,
+      transparent 75%
+    ),
+    linear-gradient(135deg, #ffffff 0%, #fcfcfd 100%);
+
+  border-radius: 24px;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e2e8f0;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
   cursor: pointer;
 }
+
+/* Sliding Top Border */
+.doc-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 5px;
+  background: var(--accent);
+  transition: all 0.4s ease-in-out;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+/* Shimmer Light */
+.doc-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -150%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: 0.8s;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+}
+
 .doc-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 28px rgba(79, 70, 229, 0.14);
-  border-color: #c7d2fe;
+  transform: translateY(-12px);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.1),
+    0 0 0 1px var(--accent-light);
 }
+
+.doc-card:hover::before {
+  width: 100%;
+}
+.doc-card:hover::after {
+  left: 100%;
+  opacity: 1;
+}
+
 .doc-icon {
-  font-size: 2.2rem;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0;
+  transition: all 0.5s ease;
+  z-index: 3;
+  filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.1));
 }
+
 .doc-card:hover .doc-icon {
-  animation: pulse 2s linear infinite;
+  transform: scale(1.15) rotate(-5deg);
+  filter: drop-shadow(0 15px 30px var(--accent));
 }
+
+/* Subject Colors via :has() */
+.doc-card:has(img[src*="it.png"]) {
+  --accent: var(--it-color);
+  --accent-light: var(--it-bg);
+}
+.doc-card:has(img[src*="math.png"]) {
+  --accent: var(--math-color);
+  --accent-light: var(--math-bg);
+}
+.doc-card:has(img[src*="physics.png"]) {
+  --accent: var(--phys-color);
+  --accent-light: var(--phys-bg);
+}
+.doc-card:has(img[src*="science.png"]) {
+  --accent: var(--sci-color);
+  --accent-light: var(--sci-bg);
+}
+.doc-card:has(img[src*="philosophy.png"]) {
+  --accent: var(--phil-color);
+  --accent-light: var(--phil-bg);
+}
+
 .doc-subject {
   font-size: 0.75rem;
-  font-weight: 600;
-  background: #e0e7ff;
-  color: #4f46e5;
-  padding: 0.2rem 0.6rem;
-  border-radius: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
   display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
 }
+
 .doc-title {
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #1e293b;
-  line-height: 1.4;
+  line-height: 1.5;
+  transition: color 0.3s ease;
 }
-.doc-desc {
-  font-size: 0.875rem;
-  color: #64748b;
-  flex: 1;
+
+.doc-card:hover .doc-title {
+  color: var(--accent);
 }
+
 .doc-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: #94a3b8;
-  border-top: 1px solid #f1f5f9;
-  padding-top: 0.75rem;
-}
-.view-count {
-  color: #64748b;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  padding-top: 1.25rem;
 }
 
+.view-count {
+  font-weight: 600;
+}
+
+/* ===== DOCUMENT DETAIL PREMIUM SYNC ===== */
+.doc-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.doc-detail-card {
+  --accent: var(--default-color);
+  --accent-light: var(--default-bg);
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.doc-detail-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--accent);
+}
+
+.doc-detail-card:has(.doc-icon[src*="it.png"]) {
+  --accent: var(--it-color);
+  --accent-light: var(--it-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="math.png"]) {
+  --accent: var(--math-color);
+  --accent-light: var(--math-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="physics.png"]) {
+  --accent: var(--phys-color);
+  --accent-light: var(--phys-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="science.png"]) {
+  --accent: var(--sci-color);
+  --accent-light: var(--sci-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="philosophy.png"]) {
+  --accent: var(--phil-color);
+  --accent-light: var(--phil-bg);
+}
+
+.doc-detail-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 1.25rem;
+}
+
+.doc-description {
+  background: #f8fafc;
+  padding: 1.75rem;
+  border-radius: 16px;
+  border-left: 4px solid var(--accent);
+}
+
+.doc-detail-card .btn-primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.doc-detail-card .btn-outline {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  border-radius: 12px;
+}
+
+/* Sidebar */
+.doc-sidebar {
+  position: sticky;
+  top: 80px;
+}
+.sidebar-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+.sidebar-box h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1e293b;
+}
+.related-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  transition: background 0.15s;
+}
+.related-item:hover {
+  background: #f0f4ff;
+}
+.related-subject {
+  font-size: 0.7rem;
+  color: #6366f1;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.related-title {
+  font-size: 0.875rem;
+  color: #374151;
+  font-weight: 600;
+}
 /* ===== FEATURES ===== */
 .feature-grid {
   display: grid;
@@ -549,7 +778,62 @@ button {
   color: #64748b;
   font-size: 0.9rem;
 }
+/* ===== TARGETED SUBJECT SYNC (ONLY BADGE & BUTTON) ===== */
+:root {
+  --it-color: #0ea5e9;
+  --it-bg: rgba(14, 165, 233, 0.1);
+  --math-color: #f59e0b;
+  --math-bg: rgba(245, 158, 11, 0.1);
+  --phys-color: #ef4444;
+  --phys-bg: rgba(239, 68, 68, 0.1);
+  --sci-color: #10b981;
+  --sci-bg: rgba(16, 185, 129, 0.1);
+  --phil-color: #8b5cf6;
+  --phil-bg: rgba(139, 92, 246, 0.1);
+  --default-color: #6366f1;
+  --default-bg: rgba(99, 102, 241, 0.1);
+}
 
+.doc-detail-card:has(.doc-icon[src*="it.png"]) {
+  --subject-color: var(--it-color);
+  --subject-bg: var(--it-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="math.png"]) {
+  --subject-color: var(--math-color);
+  --subject-bg: var(--math-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="physics.png"]) {
+  --subject-color: var(--phys-color);
+  --subject-bg: var(--phys-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="science.png"]) {
+  --subject-color: var(--sci-color);
+  --subject-bg: var(--sci-bg);
+}
+.doc-detail-card:has(.doc-icon[src*="philosophy.png"]) {
+  --subject-color: var(--phil-color);
+  --subject-bg: var(--phil-bg);
+}
+
+.doc-detail-card .doc-subject-badge {
+  background-color: var(--subject-bg, var(--default-bg)) !important;
+  color: var(--subject-color, var(--default-color)) !important;
+  border-radius: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.doc-detail-card .btn-outline {
+  color: var(--subject-color, var(--default-color)) !important;
+  border-color: var(--subject-color, var(--default-color)) !important;
+  transition: all 0.3s ease;
+}
+
+.doc-detail-card .btn-outline:hover {
+  filter: brightness(1.1);
+  color: white !important;
+  background-color: var(--subject-color, var(--default-color)) !important;
+}
 /* ===== PAGE BANNER ===== */
 .page-banner {
   position: relative;
