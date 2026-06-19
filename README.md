@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # README.md — Website Tài Liệu Học Tập A+ Study
 
 ## Tổng quan dự án
@@ -111,3 +112,6 @@ project/
 3. **Truy cập**: [http://localhost:8080](http://localhost:8080)
 
 _Tài khoản admin mặc định:_ `admin` / `admin123`
+=======
+# btlweb_thang
+>>>>>>> d6f808133f933396b74a9a1be7b3c71fee4c5962
